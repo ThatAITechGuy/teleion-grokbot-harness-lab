@@ -1,3 +1,11 @@
+<!-- TELEION_CAPSTONE_HERO -->
+![Teleion Verification Harness & Multi-Modal Swarm Metrology Lab](assets/capstone_hero.jpg)
+
+> **157 Sanitized Experiment Cards, 6 Python Verification Harnesses & Unified `(μ + λ)` + NSGA-II + MAP-Elites Swarm Forge (`124` evolved elites, `96.8 PASS_ULTRAREAL` capstone visual).**
+
+---
+<!-- /TELEION_CAPSTONE_HERO -->
+
 # Grok Bot experiment library
 
 [Open the offline workbench](Open.html) · [Review table](review.csv) · [Machine-readable cards](cards.json) · [Private bits](cards.jsonl)
