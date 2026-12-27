@@ -1,0 +1,4632 @@
+[
+ {
+  "title": "A passing sample can omit an entire hazard",
+  "text": "With six rotations and 17 single-control omissions per rotation, the default width of four missed 34 of 102 omissions. All six starting regimes caught every omission in this synthetic test.",
+  "source": "evidence/fork.json",
+  "verify": "Run python3 -I experiments/swarm/evidence_replay.py and compare the saved panel with the six-wide run.",
+  "mutation": "Sweep the starting width from two through six. Rotate the same hazards, keeping the candidate fixed.",
+  "metric": "Missed single-control omissions out of 102.",
+  "id": "experiments-01",
+  "group": "Swarm",
+  "hash": "eeb6b1f471d7980871abfa2b45727df1a2ece758ef857c6da61a8fc0d6c499ac",
+  "status": "Synthetic",
+  "folder": "experiments/swarm",
+  "details": {
+   "grid": "config/mutation_swarm_grid.json",
+   "controls": 17,
+   "rotations": 6,
+   "baseline_width": 4,
+   "alternate_width": 6
+  },
+  "url": "https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16"
+ },
+ {
+  "id": "probe-01",
+  "group": "Operations",
+  "status": "Synthetic",
+  "folder": "forks/silent-recovery",
+  "title": "A slower recovery probe can win at the cutoff",
+  "text": "In 12 synthetic return times, a five-minute check resumed 10 jobs by minute 12. Six-minute checks resumed all 12 because one landed exactly at the deadline. A notification-only pause resumed none.",
+  "mutation": "Shift the deadline to minute 13 and vary the first probe offset. Hold the recovery times fixed.",
+  "metric": "On-time recoveries, elapsed delay and total status checks. The horizon changes the ranking.",
+  "verify": "Run python3 -B probe.py from forks/silent-recovery. Compare recovery at minute 11 against the final scheduled check.",
+  "details": [
+   "None probes 0 completed 0 max delay None",
+   "1 probes 78 completed 12 max delay 0",
+   "2 probes 42 completed 12 max delay 1",
+   "3 probes 30 completed 12 max delay 2",
+   "4 probes 24 completed 12 max delay 3",
+   "5 probes 19 completed 10 max delay 4",
+   "6 probes 18 completed 12 max delay 5"
+  ],
+  "source": "forks/silent-recovery/probe-results.json",
+  "hash": "e94c8fd35ced2c7fa5e43a2d5e92505a15d242a13cba8c6d84126f346e90bba0"
+ },
+ {
+  "title": "Compare candidates on identical paths",
+  "text": "At depth two the original simulator expands failed roots only. The number of paths therefore depends on the candidate. The fixed panel uses six single hazards and 30 ordered pairs for every candidate.",
+  "source": "evidence/fork.json",
+  "verify": "Run python3 -I experiments/swarm/evidence_replay.py and compare the saved panel with the six-wide run.",
+  "mutation": "Increase depth to three. Separate the additional cost from changes in detection.",
+  "metric": "Paths tested per candidate and missed control omissions.",
+  "id": "experiments-02",
+  "group": "Swarm",
+  "hash": "eeb6b1f471d7980871abfa2b45727df1a2ece758ef857c6da61a8fc0d6c499ac",
+  "status": "Synthetic",
+  "folder": "experiments/swarm",
+  "details": {
+   "grid": "config/mutation_swarm_grid.json",
+   "controls": 17,
+   "rotations": 6,
+   "baseline_width": 4,
+   "alternate_width": 6
+  },
+  "url": "https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16"
+ },
+ {
+  "title": "Choose a smaller fix when the target is basic coverage",
+  "text": "On this grid, a start width of six and depth one is sufficient to find every missing required control. Compound paths use the union of those controls. The harness cannot infer actual interactions between failures.",
+  "source": "evidence/all-six.json",
+  "verify": "Run python3 -I experiments/swarm/evidence_replay.py and compare the saved panel with the six-wide run.",
+  "mutation": "Create an order-sensitive fixture where two individually safe operations interact. Compare pass rates by order.",
+  "metric": "Failures detected only in the combined sequence.",
+  "id": "experiments-03",
+  "group": "Swarm",
+  "hash": "19df8392650705176fa8123c3e8d3ce89246b4880cd04773667e4be3734f8230",
+  "status": "Synthetic",
+  "folder": "experiments/swarm",
+  "details": {
+   "grid": "config/mutation_swarm_grid.json",
+   "controls": 17,
+   "rotations": 6,
+   "baseline_width": 4,
+   "alternate_width": 6
+  },
+  "url": "https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16"
+ },
+ {
+  "title": "Evidence identity · Path case",
+  "text": "On the synthetic pair “Path case”, the upstream rule returned same. The experimental rule returned different, matching the expected label. This is an in-sample regression example.",
+  "source": "evidence/fork.json",
+  "verify": "Run python3 -I experiments/swarm/evidence_replay.py and compare the saved panel with the six-wide run. Inspect the pair with that label.",
+  "mutation": "Apply this change to a new measurement before editing the rule again. Change only {\"source_uri\": \"https://records.example/a\"}.",
+  "metric": "False merges, false splits and invalid inputs passed through.",
+  "fixture": {
+   "case": "Path case",
+   "change": {
+    "source_uri": "https://records.example/a"
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "id": "experiments-04",
+  "group": "Swarm",
+  "hash": "eeb6b1f471d7980871abfa2b45727df1a2ece758ef857c6da61a8fc0d6c499ac",
+  "status": "Synthetic",
+  "folder": "experiments/swarm",
+  "details": {
+   "case": "Path case",
+   "change": {
+    "source_uri": "https://records.example/a"
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "url": "https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16"
+ },
+ {
+  "title": "Evidence identity · Zero and missing",
+  "text": "On the synthetic pair “Zero and missing”, the upstream rule returned same. The experimental rule returned reject, matching the expected label. This is an in-sample regression example.",
+  "source": "evidence/fork.json",
+  "verify": "Run python3 -I experiments/swarm/evidence_replay.py and compare the saved panel with the six-wide run. Inspect the pair with that label.",
+  "mutation": "Apply this change to a new measurement before editing the rule again. Change only {\"measured_value\": null}.",
+  "metric": "False merges, false splits and invalid inputs passed through.",
+  "fixture": {
+   "case": "Zero and missing",
+   "change": {
+    "measured_value": null
+   },
+   "expected": "reject",
+   "upstream": "same",
+   "variant": "reject"
+  },
+  "id": "experiments-05",
+  "group": "Swarm",
+  "hash": "eeb6b1f471d7980871abfa2b45727df1a2ece758ef857c6da61a8fc0d6c499ac",
+  "status": "Synthetic",
+  "folder": "experiments/swarm",
+  "details": {
+   "case": "Zero and missing",
+   "change": {
+    "measured_value": null
+   },
+   "expected": "reject",
+   "upstream": "same",
+   "variant": "reject"
+  },
+  "url": "https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16"
+ },
+ {
+  "title": "Evidence identity · Zero and false",
+  "text": "On the synthetic pair “Zero and false”, the upstream rule returned same. The experimental rule returned different, matching the expected label. This is an in-sample regression example.",
+  "source": "evidence/fork.json",
+  "verify": "Run python3 -I experiments/swarm/evidence_replay.py and compare the saved panel with the six-wide run. Inspect the pair with that label.",
+  "mutation": "Apply this change to a new measurement before editing the rule again. Change only {\"measured_value\": false}.",
+  "metric": "False merges, false splits and invalid inputs passed through.",
+  "fixture": {
+   "case": "Zero and false",
+   "change": {
+    "measured_value": false
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "id": "experiments-06",
+  "group": "Swarm",
+  "hash": "eeb6b1f471d7980871abfa2b45727df1a2ece758ef857c6da61a8fc0d6c499ac",
+  "status": "Synthetic",
+  "folder": "experiments/swarm",
+  "details": {
+   "case": "Zero and false",
+   "change": {
+    "measured_value": false
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "url": "https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16"
+ },
+ {
+  "title": "Evidence identity · Same terms, reversed roles",
+  "text": "On the synthetic pair “Same terms, reversed roles”, the upstream rule returned same. The experimental rule returned different, matching the expected label. This is an in-sample regression example.",
+  "source": "evidence/fork.json",
+  "verify": "Run python3 -I experiments/swarm/evidence_replay.py and compare the saved panel with the six-wide run. Inspect the pair with that label.",
+  "mutation": "Apply this change to a new measurement before editing the rule again. Change only {\"claim\": \"B paid A\"}.",
+  "metric": "False merges, false splits and invalid inputs passed through.",
+  "fixture": {
+   "case": "Same terms, reversed roles",
+   "change": {
+    "claim": "B paid A"
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "id": "experiments-07",
+  "group": "Swarm",
+  "hash": "eeb6b1f471d7980871abfa2b45727df1a2ece758ef857c6da61a8fc0d6c499ac",
+  "status": "Synthetic",
+  "folder": "experiments/swarm",
+  "details": {
+   "case": "Same terms, reversed roles",
+   "change": {
+    "claim": "B paid A"
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "url": "https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16"
+ },
+ {
+  "title": "Evidence identity · Year change",
+  "text": "On the synthetic pair “Year change”, the upstream rule returned same. The experimental rule returned different, matching the expected label. This is an in-sample regression example.",
+  "source": "evidence/fork.json",
+  "verify": "Run python3 -I experiments/swarm/evidence_replay.py and compare the saved panel with the six-wide run. Inspect the pair with that label.",
+  "mutation": "Apply this change to a new measurement before editing the rule again. Change only {\"period\": \"2026\"}.",
+  "metric": "False merges, false splits and invalid inputs passed through.",
+  "fixture": {
+   "case": "Year change",
+   "change": {
+    "period": "2026"
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "id": "experiments-08",
+  "group": "Swarm",
+  "hash": "eeb6b1f471d7980871abfa2b45727df1a2ece758ef857c6da61a8fc0d6c499ac",
+  "status": "Synthetic",
+  "folder": "experiments/swarm",
+  "details": {
+   "case": "Year change",
+   "change": {
+    "period": "2026"
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "url": "https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16"
+ },
+ {
+  "title": "Evidence identity · Unit change",
+  "text": "On the synthetic pair “Unit change”, the upstream rule returned same. The experimental rule returned different, matching the expected label. This is an in-sample regression example.",
+  "source": "evidence/fork.json",
+  "verify": "Run python3 -I experiments/swarm/evidence_replay.py and compare the saved panel with the six-wide run. Inspect the pair with that label.",
+  "mutation": "Apply this change to a new measurement before editing the rule again. Change only {\"unit\": \"thousands of orders\"}.",
+  "metric": "False merges, false splits and invalid inputs passed through.",
+  "fixture": {
+   "case": "Unit change",
+   "change": {
+    "unit": "thousands of orders"
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "id": "experiments-09",
+  "group": "Swarm",
+  "hash": "eeb6b1f471d7980871abfa2b45727df1a2ece758ef857c6da61a8fc0d6c499ac",
+  "status": "Synthetic",
+  "folder": "experiments/swarm",
+  "details": {
+   "case": "Unit change",
+   "change": {
+    "unit": "thousands of orders"
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "url": "https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16"
+ },
+ {
+  "title": "Evidence identity · No source",
+  "text": "On the synthetic pair “No source”, the upstream rule returned different. The experimental rule returned reject, matching the expected label. This is an in-sample regression example.",
+  "source": "evidence/fork.json",
+  "verify": "Run python3 -I experiments/swarm/evidence_replay.py and compare the saved panel with the six-wide run. Inspect the pair with that label.",
+  "mutation": "Apply this change to a new measurement before editing the rule again. Change only {\"source_uri\": \"\"}.",
+  "metric": "False merges, false splits and invalid inputs passed through.",
+  "fixture": {
+   "case": "No source",
+   "change": {
+    "source_uri": ""
+   },
+   "expected": "reject",
+   "upstream": "different",
+   "variant": "reject"
+  },
+  "id": "experiments-10",
+  "group": "Swarm",
+  "hash": "eeb6b1f471d7980871abfa2b45727df1a2ece758ef857c6da61a8fc0d6c499ac",
+  "status": "Synthetic",
+  "folder": "experiments/swarm",
+  "details": {
+   "case": "No source",
+   "change": {
+    "source_uri": ""
+   },
+   "expected": "reject",
+   "upstream": "different",
+   "variant": "reject"
+  },
+  "url": "https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16"
+ },
+ {
+  "title": "Evidence identity · Case sensitive identifier",
+  "text": "On the synthetic pair “Case sensitive identifier”, the upstream rule returned same. The experimental rule returned different, matching the expected label. This is an in-sample regression example.",
+  "source": "evidence/fork.json",
+  "verify": "Run python3 -I experiments/swarm/evidence_replay.py and compare the saved panel with the six-wide run. Inspect the pair with that label.",
+  "mutation": "Apply this change to a new measurement before editing the rule again. Change only {\"metric_key\": \"Orders\"}.",
+  "metric": "False merges, false splits and invalid inputs passed through.",
+  "fixture": {
+   "case": "Case sensitive identifier",
+   "change": {
+    "metric_key": "Orders"
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "id": "experiments-11",
+  "group": "Swarm",
+  "hash": "eeb6b1f471d7980871abfa2b45727df1a2ece758ef857c6da61a8fc0d6c499ac",
+  "status": "Synthetic",
+  "folder": "experiments/swarm",
+  "details": {
+   "case": "Case sensitive identifier",
+   "change": {
+    "metric_key": "Orders"
+   },
+   "expected": "different",
+   "upstream": "same",
+   "variant": "different"
+  },
+  "url": "https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16"
+ },
+ {
+  "title": "Count independent fixtures before claiming kit diversity",
+  "text": "The 2,039 kits contain 1 byte-distinct runtime and 8 distinct input fixtures. Each operation repeats the same valid input, invalid input and expected output across its kits.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Hold the runtime fixed. Replace each repeated input with one new near-boundary example per source family.",
+  "metric": "Unique inputs per operation and new failures per 100 new examples.",
+  "id": "components-01",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": [
+   {
+    "threshold": 0,
+    "total": 2039,
+    "distinct_sources": 1946,
+    "direct": 33
+   },
+   {
+    "threshold": 0.04,
+    "total": 1245,
+    "distinct_sources": 1157,
+    "direct": 33
+   },
+   {
+    "threshold": 0.34,
+    "total": 1244,
+    "distinct_sources": 1156,
+    "direct": 33
+   },
+   {
+    "threshold": 0.45,
+    "total": 133,
+    "distinct_sources": 127,
+    "direct": 33
+   },
+   {
+    "threshold": 0.46,
+    "total": 33,
+    "distinct_sources": 33,
+    "direct": 33
+   },
+   {
+    "threshold": 0.82,
+    "total": 33,
+    "distinct_sources": 33,
+    "direct": 33
+   },
+   {
+    "threshold": 0.83,
+    "total": 14,
+    "distinct_sources": 14,
+    "direct": 14
+   },
+   {
+    "threshold": 0.9,
+    "total": 14,
+    "distinct_sources": 14,
+    "direct": 14
+   },
+   {
+    "threshold": 0.91,
+    "total": 0,
+    "distinct_sources": 0,
+    "direct": 0
+   }
+  ]
+ },
+ {
+  "title": "Separate direct evidence from related use cases",
+  "text": "A minimum relevance score of 0.34 retains 1,244 kits, including 33 labeled direct. At 0.46 all 33 direct kits remain and the 1,211 adjacent cases drop out. These labels come from the original scoring process.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Compare 0.34, 0.45 and 0.46 against blinded human decisions from a stratified sample.",
+  "metric": "Direct matches retained and reviewer time per useful recommendation.",
+  "id": "components-02",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": [
+   {
+    "threshold": 0,
+    "total": 2039,
+    "distinct_sources": 1946,
+    "direct": 33
+   },
+   {
+    "threshold": 0.04,
+    "total": 1245,
+    "distinct_sources": 1157,
+    "direct": 33
+   },
+   {
+    "threshold": 0.34,
+    "total": 1244,
+    "distinct_sources": 1156,
+    "direct": 33
+   },
+   {
+    "threshold": 0.45,
+    "total": 133,
+    "distinct_sources": 127,
+    "direct": 33
+   },
+   {
+    "threshold": 0.46,
+    "total": 33,
+    "distinct_sources": 33,
+    "direct": 33
+   },
+   {
+    "threshold": 0.82,
+    "total": 33,
+    "distinct_sources": 33,
+    "direct": 33
+   },
+   {
+    "threshold": 0.83,
+    "total": 14,
+    "distinct_sources": 14,
+    "direct": 14
+   },
+   {
+    "threshold": 0.9,
+    "total": 14,
+    "distinct_sources": 14,
+    "direct": 14
+   },
+   {
+    "threshold": 0.91,
+    "total": 0,
+    "distinct_sources": 0,
+    "direct": 0
+   }
+  ]
+ },
+ {
+  "title": "A one-point threshold increase drops 19 direct examples",
+  "text": "At 0.82 there are 33 kits. At 0.83 there are 14. The scores are concentrated in a few bins, so small changes can remove entire groups.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Hold out source families and compare a rank quota per operation with a global threshold.",
+  "metric": "Fraction of operations represented, with direct labels reported separately.",
+  "id": "components-03",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": [
+   {
+    "threshold": 0,
+    "total": 2039,
+    "distinct_sources": 1946,
+    "direct": 33
+   },
+   {
+    "threshold": 0.04,
+    "total": 1245,
+    "distinct_sources": 1157,
+    "direct": 33
+   },
+   {
+    "threshold": 0.34,
+    "total": 1244,
+    "distinct_sources": 1156,
+    "direct": 33
+   },
+   {
+    "threshold": 0.45,
+    "total": 133,
+    "distinct_sources": 127,
+    "direct": 33
+   },
+   {
+    "threshold": 0.46,
+    "total": 33,
+    "distinct_sources": 33,
+    "direct": 33
+   },
+   {
+    "threshold": 0.82,
+    "total": 33,
+    "distinct_sources": 33,
+    "direct": 33
+   },
+   {
+    "threshold": 0.83,
+    "total": 14,
+    "distinct_sources": 14,
+    "direct": 14
+   },
+   {
+    "threshold": 0.9,
+    "total": 14,
+    "distinct_sources": 14,
+    "direct": 14
+   },
+   {
+    "threshold": 0.91,
+    "total": 0,
+    "distinct_sources": 0,
+    "direct": 0
+   }
+  ]
+ },
+ {
+  "title": "Do not split one job across train and evaluation",
+  "text": "The kits bind to 1,946 source IDs. There are 93 more kit bindings than source IDs, so a random split by kit can put related contexts on both sides.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Partition by source ID before sampling. Then group by normalized template and check again.",
+  "metric": "Source and template overlap across splits.",
+  "id": "components-04",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": [
+   {
+    "threshold": 0,
+    "total": 2039,
+    "distinct_sources": 1946,
+    "direct": 33
+   },
+   {
+    "threshold": 0.04,
+    "total": 1245,
+    "distinct_sources": 1157,
+    "direct": 33
+   },
+   {
+    "threshold": 0.34,
+    "total": 1244,
+    "distinct_sources": 1156,
+    "direct": 33
+   },
+   {
+    "threshold": 0.45,
+    "total": 133,
+    "distinct_sources": 127,
+    "direct": 33
+   },
+   {
+    "threshold": 0.46,
+    "total": 33,
+    "distinct_sources": 33,
+    "direct": 33
+   },
+   {
+    "threshold": 0.82,
+    "total": 33,
+    "distinct_sources": 33,
+    "direct": 33
+   },
+   {
+    "threshold": 0.83,
+    "total": 14,
+    "distinct_sources": 14,
+    "direct": 14
+   },
+   {
+    "threshold": 0.9,
+    "total": 14,
+    "distinct_sources": 14,
+    "direct": 14
+   },
+   {
+    "threshold": 0.91,
+    "total": 0,
+    "distinct_sources": 0,
+    "direct": 0
+   }
+  ]
+ },
+ {
+  "title": "Keep meaningful URL parameters",
+  "text": "canonicalize_url has 287 kits, 287 source IDs and 1 directly supported matches in the historical overlay. Its 1 input fixture cannot establish performance on this proposed variation.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Vary a tracking parameter and an order-defining parameter separately. Preserve case in paths.",
+  "metric": "False merges and redundant pages",
+  "id": "components-05",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": {
+   "kits": 287,
+   "tier": {
+    "insufficient_evidence": 277,
+    "adjacent_utility": 9,
+    "direct_task_evidence": 1
+   },
+   "fixture": 1,
+   "source": 287,
+   "runtime": 1,
+   "invalid": 1,
+   "expected": 1
+  }
+ },
+ {
+  "title": "Separate duplicate deliveries from legitimate revisions",
+  "text": "dedupe_records has 205 kits, 205 source IDs and 3 directly supported matches in the historical overlay. Its 1 input fixture cannot establish performance on this proposed variation.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Change just the revision or the tenant, then replay the same payload under a different transport ID.",
+  "metric": "Lost revisions and duplicate deliveries",
+  "id": "components-06",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": {
+   "kits": 205,
+   "tier": {
+    "adjacent_utility": 202,
+    "direct_task_evidence": 3
+   },
+   "fixture": 1,
+   "source": 205,
+   "runtime": 1,
+   "invalid": 1,
+   "expected": 1
+  }
+ },
+ {
+  "title": "Separate formatting changes from changed obligations",
+  "text": "diff_documents has 429 kits, 427 source IDs and 10 directly supported matches in the historical overlay. Its 1 input fixture cannot establish performance on this proposed variation.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Compare a whitespace-only rewrite against a single revised quantity or negated clause.",
+  "metric": "False change alerts and missed material differences",
+  "id": "components-07",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": {
+   "kits": 429,
+   "tier": {
+    "insufficient_evidence": 231,
+    "adjacent_utility": 188,
+    "direct_task_evidence": 10
+   },
+   "fixture": 1,
+   "source": 427,
+   "runtime": 1,
+   "invalid": 1,
+   "expected": 1
+  }
+ },
+ {
+  "title": "Distinguish an absent field from false and zero",
+  "text": "project_json_fields has 130 kits, 130 source IDs and 2 directly supported matches in the historical overlay. Its 1 input fixture cannot establish performance on this proposed variation.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Cross three field states with nested and flat input. Reject duplicate JSON names before projection.",
+  "metric": "Cases preserving the intended type and presence",
+  "id": "components-08",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": {
+   "kits": 130,
+   "tier": {
+    "adjacent_utility": 128,
+    "direct_task_evidence": 2
+   },
+   "fixture": 1,
+   "source": 130,
+   "runtime": 1,
+   "invalid": 1,
+   "expected": 1
+  }
+ },
+ {
+  "title": "Separate a quoted request from a new instruction",
+  "text": "route_support_ticket has 45 kits, 45 source IDs and 7 directly supported matches in the historical overlay. Its 1 input fixture cannot establish performance on this proposed variation.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Replay matched pairs with an old instruction quoted in a new message and measure abstention on conflict.",
+  "metric": "Wrong queues and inappropriate automatic actions",
+  "id": "components-09",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": {
+   "kits": 45,
+   "tier": {
+    "adjacent_utility": 38,
+    "direct_task_evidence": 7
+   },
+   "fixture": 1,
+   "source": 45,
+   "runtime": 1,
+   "invalid": 1,
+   "expected": 1
+  }
+ },
+ {
+  "title": "Do not let a median conceal outages",
+  "text": "summarize_http_samples has 451 kits, 450 source IDs and 0 directly supported matches in the historical overlay. Its 1 input fixture cannot establish performance on this proposed variation.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Keep request count constant while clustering timeouts at the busiest minute. Count missing timings explicitly.",
+  "metric": "Failure rate by minute and latency among completed calls",
+  "id": "components-10",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": {
+   "kits": 451,
+   "tier": {
+    "adjacent_utility": 439,
+    "insufficient_evidence": 12
+   },
+   "fixture": 1,
+   "source": 450,
+   "runtime": 1,
+   "invalid": 1,
+   "expected": 1
+  }
+ },
+ {
+  "title": "Protect the feed cursor against a partly invalid batch",
+  "text": "validate_feed_records has 205 kits, 205 source IDs and 7 directly supported matches in the historical overlay. Its 1 input fixture cannot establish performance on this proposed variation.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Place a malformed row at the beginning, middle and end. Restart from the saved checkpoint.",
+  "metric": "Missing valid records, duplicate rows and rejected rows",
+  "id": "components-11",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": {
+   "kits": 205,
+   "tier": {
+    "adjacent_utility": 198,
+    "direct_task_evidence": 7
+   },
+   "fixture": 1,
+   "source": 205,
+   "runtime": 1,
+   "invalid": 1,
+   "expected": 1
+  }
+ },
+ {
+  "title": "Check whether the source actually supports a number",
+  "text": "verify_claim_links has 287 kits, 287 source IDs and 3 directly supported matches in the historical overlay. Its 1 input fixture cannot establish performance on this proposed variation.",
+  "source": "components/report.json",
+  "verify": "Run python3 components/kit_audit.py --verify against the two original databases and archived packages.",
+  "mutation": "Keep the source URL constant while changing the quoted period, quantity and unit one at a time.",
+  "metric": "Unsupported claims accepted per changed field",
+  "id": "components-12",
+  "group": "Kits",
+  "hash": "0fba1f4315eac480346868b306c068fc7d18f3404dc9d7b5b2e8582d4df64d21",
+  "status": "Measured",
+  "folder": "components",
+  "details": {
+   "kits": 287,
+   "tier": {
+    "insufficient_evidence": 275,
+    "direct_task_evidence": 3,
+    "adjacent_utility": 9
+   },
+   "fixture": 1,
+   "source": 287,
+   "runtime": 1,
+   "invalid": 1,
+   "expected": 1
+  }
+ },
+ {
+  "title": "Pause jobs sharing an exhausted payer",
+  "text": "The archive contains 4,218 reports of unavailable paid usage across 30 routine names. Retrying each routine separately can repeat the same denial.",
+  "source": "archive:a0135b6cbfd69106fc4e4004",
+  "verify": "Group the 4,271 failed reports by the first line after the status header and count distinct routine names.",
+  "mutation": "Suspend jobs sharing the affected payer until capacity is confirmed. Compare against pausing the entire fleet.",
+  "metric": "Payment denials and ready jobs missed on other accounts",
+  "id": "operations-01",
+  "group": "Operations",
+  "hash": "2d3164c8dfb22f472ad407b2f274f27fdc0db107b3b571bc9b757d4c66d7eb4a",
+  "status": "Synthetic",
+  "folder": "operations",
+  "details": [
+   {
+    "policy": "independent",
+    "unique_deliveries": 4,
+    "attempts": 13,
+    "payer_denials": 4,
+    "missed_ready": 0,
+    "duplicate_delivery": 1,
+    "incomplete_reports": 1
+   },
+   {
+    "policy": "global",
+    "unique_deliveries": 3,
+    "attempts": 7,
+    "payer_denials": 1,
+    "missed_ready": 1,
+    "duplicate_delivery": 0,
+    "incomplete_reports": 1
+   },
+   {
+    "policy": "scoped",
+    "unique_deliveries": 4,
+    "attempts": 8,
+    "payer_denials": 1,
+    "missed_ready": 0,
+    "duplicate_delivery": 0,
+    "incomplete_reports": 1
+   }
+  ]
+ },
+ {
+  "title": "Resume interrupted work at a verified boundary",
+  "text": "49 reports across 10 routine names say background work was interrupted. A stop message gives no completed position.",
+  "source": "archive:21ad2762e26a644d55326131",
+  "verify": "Interrupt a three-page import midway through page two. Check which outputs and cursor survived.",
+  "mutation": "Compare replaying all pages with resuming at the last committed page and deduplicating item IDs.",
+  "metric": "Lost items and repeated writes after restart",
+  "id": "operations-02",
+  "group": "Operations",
+  "hash": "3e2473827c58ccf486f9637729f22f3b836342fc66337e1b2c3f26e26a7c2089",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Give a temporary request limit its own retry policy",
+  "text": "Four failed reports spanning three routine names mention temporary request limits. A permanent hold could strand these tasks.",
+  "source": "archive:5e629e24bb1ead7c78fa6701",
+  "verify": "Inject one rate limit into a busy queue. Observe whether an unrelated job runs before retry.",
+  "mutation": "Compare an account-wide pause with a short per-job delay and a bounded retry count.",
+  "metric": "Premature retries and delay to unrelated work",
+  "id": "operations-03",
+  "group": "Operations",
+  "hash": "6aba6c8eff54b1b87657b8249354cc9549e57ca697417e7a127de869266a72e0",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Find the routine generating the most denials",
+  "text": "One five-minute research routine accounted for 1,856 of 4,218 payment-related reports. These counts describe archived messages and may include overlap.",
+  "source": "archive:a99059a8c2af1da04ffd7957",
+  "verify": "Compare the routine's failed messages by source file and ordinal, then inspect identical payloads across exports.",
+  "mutation": "Rank routines by repeated denial count and by the fraction of their messages reporting a denial. Compare the top five.",
+  "metric": "Share of denial messages covered by the first intervention",
+  "id": "operations-04",
+  "group": "Operations",
+  "hash": "c1a5415a884dcdb8b221848cd71fba1fbd6c4159fa1ae1a92712a5f471beefc5",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Require evidence of a scan before marking the data fresh",
+  "text": "A completed scan report describes 840-second tool timeouts and says the poller never ran. A completion label can conceal a missing dataset.",
+  "source": "archive:7d302c3b7b3fc71f16344b84",
+  "verify": "Submit a completed report without an output receipt alongside a valid empty scan with a receipt.",
+  "mutation": "Require a dated scan receipt naming the source and result count. Preserve the previous freshness time when missing.",
+  "metric": "False freshness updates and valid empty scans rejected",
+  "id": "operations-05",
+  "group": "Operations",
+  "hash": "a134b96993c52783c4c6f014dde400dee65fe5b72806796a8b03b2f917b13e31",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Measure skipped work separately from finished work",
+  "text": "654 of the 1,541 completed reports for the five-minute research routine contain the word skipped. Some may describe just one skipped operation.",
+  "source": "archive:acb0919666c6dbf9cc379de6",
+  "verify": "Sample the matches and distinguish whole-run skips from partial skips and incidental mentions.",
+  "mutation": "Add explicit whole-run and item-level skip reasons to the scheduler result.",
+  "metric": "Whole-run skip precision against manual labels",
+  "id": "operations-06",
+  "group": "Operations",
+  "hash": "2cabfbe249f27cb69a1cb0be2eff982bd767296484a815bf74f5c0d3168e6e4d",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Test both storage thresholds before a render",
+  "text": "A render report records 93% full, 9 GB free and no render. Its stated limits were 90% and 10 GB.",
+  "source": "archive:6e303fda087fced21b2977f7",
+  "verify": "Simulate a small disk below the free-space threshold and a large disk above the percentage threshold. Include both boundaries.",
+  "mutation": "Compare a single free-space rule with two independent checks and an estimated output budget.",
+  "metric": "Oversubscribed launches and safe jobs deferred",
+  "id": "operations-07",
+  "group": "Operations",
+  "hash": "fc08900e49c86680b084973e7ac9f85190879c15ff1a1922727861438fa39dd5",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Let light work continue while new heavy jobs wait",
+  "text": "A supervisor observed 5.9 GB free against a 15 GB limit. A small healthy test was running and no new heavy job was launched.",
+  "source": "archive:74b4237c067307db06f51977",
+  "verify": "Replay light and heavy jobs against the same free-space snapshots.",
+  "mutation": "Compare a total queue freeze with a heavy-job admission limit that lets healthy work finish.",
+  "metric": "Light jobs completed while disk pressure persists",
+  "id": "operations-08",
+  "group": "Operations",
+  "hash": "01e312a333b50fa31e6c97c04a645445ecea8659a6e20ca836b430c06ac4440d",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Avoid restarting an unidentified active render",
+  "text": "A supervisor recorded a one-minute load of 12 on eight cores with a low-priority render already running and no recorded owner.",
+  "source": "archive:f9c631d3465197ca25e99733",
+  "verify": "Offer the same queue twice with a running process but missing ownership metadata.",
+  "mutation": "Require a matching job identifier or an explicit review before another worker claims that output.",
+  "metric": "Duplicate launches and time to establish ownership",
+  "id": "operations-09",
+  "group": "Operations",
+  "hash": "9aeb1482b7ed8e60b344b4dae23641ec9c7b8e4a9e73a6fee1c4d00ad4d70ee2",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Distinguish growing downloads from stalled renders",
+  "text": "A partial file belonged to a live data crawl, while the supervisor found no active renders. A suffix alone is weak evidence of a stalled job.",
+  "source": "archive:1c0c9e8ceb6e08183cd9bda5",
+  "verify": "Mix an active download, a completed render and an abandoned temporary file. Sample sizes and writer identity twice.",
+  "mutation": "Compare suffix-based detection with ownership and progress checks. Send ambiguous files to review.",
+  "metric": "Active files incorrectly marked for cleanup",
+  "id": "operations-10",
+  "group": "Operations",
+  "hash": "341078ea63305d438659c079d3b278198c3cb937d9ed93c3216c07346e6b46a8",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Keep old backup work from starving",
+  "text": "One supervision pass reports selecting 12 of the oldest files awaiting backup. Continual arrivals could otherwise crowd them out.",
+  "source": "archive:f85d15e0529b4a9e24882699",
+  "verify": "Simulate a queue with more than 12 new arrivals each cycle and several old files.",
+  "mutation": "Compare oldest-first batches of 12 against newest-first and per-owner rotation.",
+  "metric": "Age of the oldest unverified file by cycle",
+  "id": "operations-11",
+  "group": "Operations",
+  "hash": "e0eb0f1b839f1c1cdb61c18466c7bdf587d507449acab5f504ef0cacace9e758",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Suppress reminders until a dependency changes",
+  "text": "The standup procedure caps reminders at ten and suppresses repeats for three days unless status changes. Five core roles receive regular review.",
+  "source": "archive:079953e25105b33eb3e680",
+  "verify": "Replay unchanged tasks for four days, then change the blocker on one previously notified item.",
+  "mutation": "Use a digest of owner, dependency and status to decide when a reminder becomes eligible again.",
+  "metric": "Repeat reminders and changed blockers missed",
+  "id": "operations-12",
+  "group": "Operations",
+  "hash": "a3113357311ab176131af89dc551dff87253ff703facec24370d5ad7ab5838a0",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Reconcile competing status boards by identity",
+  "text": "The December 9 board recorded 12 active and eight blocked bots. A later roster reported 13 active and seven blocked. Totals cannot identify who changed.",
+  "source": "archive:7a11377e9b81f4c3241ab5",
+  "verify": "Join both snapshots by agent ID and compare timestamps and statuses, including renamed agents.",
+  "mutation": "Keep the latest dated observation for each ID and flag equally dated conflicts for review.",
+  "metric": "Assignments routed using a superseded status",
+  "id": "operations-13",
+  "group": "Operations",
+  "hash": "fb3463720059ca1b002567142563e1869447ab0c2d85dc02b715063ba820bea9",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Separate delivered assets from publishing approval",
+  "text": "The assignment procedure uses an inbox for requests, an outbox for delivered links and a separate approval step for publication.",
+  "source": "archive:a289ffc77ef1d51e3d0805",
+  "verify": "Present a complete outbox entry with no approval, then add approval for an older revision.",
+  "mutation": "Bind approval to an artifact digest and target channel before releasing work to the publishing queue.",
+  "metric": "Unapproved revision releases",
+  "id": "operations-14",
+  "group": "Operations",
+  "hash": "eca9ff8f862e4ae4230ceb2e5157640f3191f95fb8bd73bbe226ccf819a23992",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Reconcile a completed catalog merge",
+  "text": "Request R-005 marked the merge of a 325-source catalog into the registry as done. The status alone does not show which source keys survived.",
+  "source": "archive:f71521298c7327a0eb1184",
+  "verify": "Build a reconciliation report matching source keys to retained entries, documented aliases and unresolved rows.",
+  "mutation": "Compare counts alone with a per-key crosswalk that records duplicate and rejected entries.",
+  "metric": "Source keys without a destination or documented exclusion",
+  "id": "operations-15",
+  "group": "Operations",
+  "hash": "0540740fe2a9239f0191cb82a1e152a7ab6e74d604667c5aa7f034af13104e4b",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Require owner review before clearing staging space",
+  "text": "R-007 requested a verify-then-clear plan for 4.7 GB of staging files, with action reserved for the owner. The request was still open.",
+  "source": "archive:fc60797108557498f654ff",
+  "verify": "Test a missing copy, a digest mismatch and an owner mismatch using a mock inventory.",
+  "mutation": "Produce a proposed cleanup list only for owner-matched, independently verified copies. Keep the harness read-only.",
+  "metric": "Unverified bytes proposed for removal",
+  "id": "operations-16",
+  "group": "Operations",
+  "hash": "53a7d1b0ff1fdfbf8b0f60d585be35e9b79b993ae0a41bb419a36f4ba5df22d3",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Track readiness per asset within an offer",
+  "text": "R-009 combined a verified clip and a second clip still rendering. Treating the whole offer as ready could release an incomplete file.",
+  "source": "archive:240947e5e9b020e05261d1",
+  "verify": "Create a two-item offer with one verified artifact and one incomplete render.",
+  "mutation": "Split the offer into item states and require a completion receipt per asset before queueing.",
+  "metric": "Incomplete items promoted and ready items needlessly held",
+  "id": "operations-17",
+  "group": "Operations",
+  "hash": "7c6d325e649b49613b0eaa2cf0b20a418490dd289ec17b002c4a071a6fb57a45",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Check a media kit against its promised variants",
+  "text": "R-002 offered 12 audio beds at three durations plus 35 effects. That implies 36 duration variants if every combination is supplied.",
+  "source": "archive:3ac31417ee4e6d3714099b",
+  "verify": "Build the expected bed-by-duration grid and compare filenames, durations and effect identifiers with the delivery manifest.",
+  "mutation": "Require all combinations or an explicit waiver. Compare to an aggregate file count with a duplicate substituted for a missing variant.",
+  "metric": "Missing combinations hidden by equal file counts",
+  "id": "operations-18",
+  "group": "Operations",
+  "hash": "3de4a655a92ee7dcae86f9ae912cd4a03b55cfcbcf95c73cc3aab0a9bd36eea7",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Verify offloaded renders individually",
+  "text": "R-003 requested nine off-machine renders because the original disk was full. The request remained open in the saved register.",
+  "source": "archive:dd1b080c971acfec60d345",
+  "verify": "Simulate eight successful returns, one timeout and an extra copy of a prior result.",
+  "mutation": "Assign each variant an input digest and require a matching receipt before its item closes.",
+  "metric": "Variants without a unique verified output",
+  "id": "operations-19",
+  "group": "Operations",
+  "hash": "932c9b982bdcb29f6c151699b44a527138b716f2eec831573c455e690298b292",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Resume partial transfers without restarting completed sources",
+  "text": "The transfer log labels ten sources complete, five partial and 21 unattempted. Logged bytes alone do not verify the destination.",
+  "source": "archive:8770b173727d3aeaa90519",
+  "verify": "Compare source and destination manifests separately for the five partial sources, including repeated transfer events.",
+  "mutation": "Prioritize missing objects in partial sources and schedule unattempted sources independently.",
+  "metric": "Verified missing objects resolved per transferred byte",
+  "id": "operations-20",
+  "group": "Operations",
+  "hash": "1563351562e45f0e7e381de578e49eaf8e55af95563d1c84dc2e9a43e7ca3da8",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Preserve restricted gaps across checkpoints",
+  "text": "A continuation check identified 12 unresolved document hashes in two blocked archive groups.",
+  "source": "archive:488148841869b5fda9884e",
+  "verify": "Compare unresolved hashes across both checkpoints and retain a reason for every unresolved entry.",
+  "mutation": "Carry restrictions forward by source group and keep blocked items out of the automatic retry queue.",
+  "metric": "Blocked hashes retried or silently lost",
+  "id": "operations-21",
+  "group": "Operations",
+  "hash": "86cfe4cdc6d6bfafef1abb761795d14d74b9c8673ac0bb7322bc1b8e4deecea0",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Deduplicate overlapping manifests without merging unknowns",
+  "text": "Two document collections shared 119 nonempty digests. Files without digests have insufficient evidence for content matching.",
+  "source": "archive:a8c15f9c8f1efe0af53c3f",
+  "verify": "Test identical bytes with different IDs and unrelated documents with empty hashes.",
+  "mutation": "Group only nonempty digests. Keep all provenance links and route unknowns to a separate queue.",
+  "metric": "Incorrect merges and missing source references",
+  "id": "operations-22",
+  "group": "Operations",
+  "hash": "21ffbadb1c2e45a4f0630166ba0ae822552ef531104c8ff87a9be41882e29a48",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Keep partially parsed pages replayable",
+  "text": "The proposed feed design records item sources and digests, pins the schema version and advances its cursor only after processing a page.",
+  "source": "archive:991a99cacaa0f44a1f6f03",
+  "verify": "Replay a page containing one malformed item twice using the same schema.",
+  "mutation": "Record parse errors separately and advance a checkpoint only after output and error records are durable.",
+  "metric": "Differences in normalized output and duplicate error records",
+  "id": "operations-23",
+  "group": "Operations",
+  "hash": "b028dc7b898ddd50e6633b33117eeac4f4d66396bb01ab6b6d7d6edd26934fa5",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Check that a negative fixture fails for the intended reason",
+  "text": "The component qualification design requires invalid fixtures to fail for a specific reason and checks type and version compatibility before composition.",
+  "source": "archive:2e5b54bceb4b701e22683b",
+  "verify": "Run a bad schema fixture with a missing dependency, then repeat with the dependency present.",
+  "mutation": "Match expected error codes and fixture versions alongside the pass or fail flag.",
+  "metric": "Unrelated errors mistakenly counted as passing negative tests",
+  "id": "operations-24",
+  "group": "Operations",
+  "hash": "c774a68c6b4034ebc889a1a208570e6147bac555c913ca87ed0abfe57641934f",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Resolve ambiguous upload retries by destination",
+  "text": "The draft posting contract specifies a 30-minute claim, a five-second duplicate check and a local success record keyed by item and platform.",
+  "source": "archive:d258937ca3dc399df208a2",
+  "verify": "Crash after the destination accepts an upload but before local success is recorded. Repeat with a second destination.",
+  "mutation": "Reconcile each destination receipt before retrying an expired claim and hold ambiguous outcomes for review.",
+  "metric": "Duplicate destination posts and valid second destinations suppressed",
+  "id": "operations-25",
+  "group": "Operations",
+  "hash": "3957119d324a0214eef97deb446d7abc379878a1b29a86f0a26d19a0cf8d321c",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Keep missing measurements distinct from zero",
+  "text": "The review procedure samples outcomes at 24 hours and seven days and keeps missing values blank.",
+  "source": "archive:3804abdfd1bfcdff36ac88",
+  "verify": "Run the comparison with one unavailable metric, one genuine zero and one late observation.",
+  "mutation": "Record the measurement window and source alongside a nullable value. Compare only like windows.",
+  "metric": "False zeroes and mismatched observation windows",
+  "id": "operations-26",
+  "group": "Operations",
+  "hash": "fec15001857954a27adf7627c0e779b67f104a943bd936b6c2623a8535978722",
+  "status": "Proposed",
+  "folder": "operations"
+ },
+ {
+  "title": "Chicago completion reporting depends on which statuses are visible",
+  "text": "Chicago permit snapshot. The extract contains 200,000 rows with an issue date and 46,572 rows with a populated status. A completion dashboard needs a separate unknown bucket. An issue date cannot stand in for completion.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case status --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Compare the coverage of two fields before choosing the workflow trigger.",
+  "metric": "rows with an issue date = 200,000 | rows with a populated status = 46,572 | difference -153,428",
+  "id": "civic-01",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "status",
+   "title": "Chicago completion reporting depends on which statuses are visible",
+   "scope": "Chicago permit snapshot",
+   "baseline": "rows with an issue date",
+   "variant": "rows with a populated status",
+   "interpretation": "A completion dashboard needs a separate unknown bucket. An issue date cannot stand in for completion.",
+   "mutation": "Compare the coverage of two fields before choosing the workflow trigger.",
+   "sql": "SELECT COUNT(issued),COUNT(NULLIF(status,'')) FROM permits WHERE city='Chicago' AND (1)",
+   "db": "m",
+   "base_count": 200000,
+   "variant_count": 46572,
+   "difference": -153428
+  }
+ },
+ {
+  "title": "A status filter removes the entire Chicago elevator sample",
+  "text": "Chicago permit snapshot. The extract contains 12,365 elevator records and 0 elevator records with a known status. Do not interpret the filtered count as a lack of elevator work. Keep a separate missing-status queue.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case elevator --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Require a populated status on the same elevator equipment cohort.",
+  "metric": "elevator records = 12,365 | elevator records with a known status = 0 | difference -12,365",
+  "id": "civic-02",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "elevator",
+   "title": "A status filter removes the entire Chicago elevator sample",
+   "scope": "Chicago permit snapshot",
+   "baseline": "elevator records",
+   "variant": "elevator records with a known status",
+   "interpretation": "Do not interpret the filtered count as a lack of elevator work. Keep a separate missing-status queue.",
+   "mutation": "Require a populated status on the same elevator equipment cohort.",
+   "sql": "SELECT COUNT(*),COUNT(NULLIF(status,'')) FROM permits WHERE city='Chicago' AND (kind LIKE '%ELEVATOR EQUIPMENT')",
+   "db": "m",
+   "base_count": 12365,
+   "variant_count": 0,
+   "difference": -12365
+  }
+ },
+ {
+  "title": "Ward assignment loses some Chicago sign records",
+  "text": "Chicago permit snapshot. The extract contains 27,048 sign permits and 26,666 sign permits mapped to a ward. Keep the unmapped balance in territory totals instead of allocating it to a nearby ward.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case signs --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Require a nonempty ward for sign permits.",
+  "metric": "sign permits = 27,048 | sign permits mapped to a ward = 26,666 | difference -382",
+  "id": "civic-03",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "signs",
+   "title": "Ward assignment loses some Chicago sign records",
+   "scope": "Chicago permit snapshot",
+   "baseline": "sign permits",
+   "variant": "sign permits mapped to a ward",
+   "interpretation": "Keep the unmapped balance in territory totals instead of allocating it to a nearby ward.",
+   "mutation": "Require a nonempty ward for sign permits.",
+   "sql": "SELECT COUNT(*),COUNT(NULLIF(ward_or_zip,'')) FROM permits WHERE city='Chicago' AND (kind LIKE '%SIGNS')",
+   "db": "m",
+   "base_count": 27048,
+   "variant_count": 26666,
+   "difference": -382
+  }
+ },
+ {
+  "title": "Ward 42 changes the apparent size of Chicago scaffolding activity",
+  "text": "Chicago permit snapshot. The extract contains 3,715 all scaffold records and 2,299 scaffold records outside Ward 42 with a known ward. Check whether one area dominates a branch estimate before forecasting citywide demand.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case scaffold --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Exclude Ward 42 and missing ward codes.",
+  "metric": "all scaffold records = 3,715 | scaffold records outside Ward 42 with a known ward = 2,299 | difference -1,416",
+  "id": "civic-04",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "scaffold",
+   "title": "Ward 42 changes the apparent size of Chicago scaffolding activity",
+   "scope": "Chicago permit snapshot",
+   "baseline": "all scaffold records",
+   "variant": "scaffold records outside Ward 42 with a known ward",
+   "interpretation": "Check whether one area dominates a branch estimate before forecasting citywide demand.",
+   "mutation": "Exclude Ward 42 and missing ward codes.",
+   "sql": "SELECT COUNT(*),SUM(COALESCE(ward_or_zip,'') NOT IN ('','42')) FROM permits WHERE city='Chicago' AND (kind LIKE '%SCAFFOLDING')",
+   "db": "m",
+   "base_count": 3715,
+   "variant_count": 2299,
+   "difference": -1416
+  }
+ },
+ {
+  "title": "Chicago demolition rows are concentrated in older years",
+  "text": "Chicago permit snapshot. The extract contains 11,760 all demolition records and 1 records issued from 2020 onward. A historical count cannot size current demolition demand. The narrow result may reflect the archive extract.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case demolition --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Apply a 2020 floor to issuance dates.",
+  "metric": "all demolition records = 11,760 | records issued from 2020 onward = 1 | difference -11,759",
+  "id": "civic-05",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "demolition",
+   "title": "Chicago demolition rows are concentrated in older years",
+   "scope": "Chicago permit snapshot",
+   "baseline": "all demolition records",
+   "variant": "records issued from 2020 onward",
+   "interpretation": "A historical count cannot size current demolition demand. The narrow result may reflect the archive extract.",
+   "mutation": "Apply a 2020 floor to issuance dates.",
+   "sql": "SELECT COUNT(*),SUM(issued>='2020-01-01') FROM permits WHERE city='Chicago' AND (kind LIKE '%WRECKING/DEMOLITION')",
+   "db": "m",
+   "base_count": 11760,
+   "variant_count": 1,
+   "difference": -11759
+  }
+ },
+ {
+  "title": "Chicago new construction has a distinct completion subset",
+  "text": "Chicago permit snapshot. The extract contains 4,370 new construction records and 3,864 records marked COMPLETE. Keep issuance and recorded completion as separate stages in a builder pipeline. Remaining rows need their own status review.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case construction --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Restrict the same category to COMPLETE.",
+  "metric": "new construction records = 4,370 | records marked COMPLETE = 3,864 | difference -506",
+  "id": "civic-06",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "construction",
+   "title": "Chicago new construction has a distinct completion subset",
+   "scope": "Chicago permit snapshot",
+   "baseline": "new construction records",
+   "variant": "records marked COMPLETE",
+   "interpretation": "Keep issuance and recorded completion as separate stages in a builder pipeline. Remaining rows need their own status review.",
+   "mutation": "Restrict the same category to COMPLETE.",
+   "sql": "SELECT COUNT(*),SUM(status='COMPLETE') FROM permits WHERE city='Chicago' AND (kind LIKE '%NEW CONSTRUCTION')",
+   "db": "m",
+   "base_count": 4370,
+   "variant_count": 3864,
+   "difference": -506
+  }
+ },
+ {
+  "title": "The choice of Chicago source page changes the renovation count",
+  "text": "Chicago permit snapshot. The extract contains 4,000 renovation rows on page 13 and 1,857 renovation rows on page 41. Each source page contains 20,000 rows. Their differing mix makes a single page unreliable for estimating a renovation share.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case renovation --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Swap the source part while holding its size constant. Part numbers are archive identifiers, not dates.",
+  "metric": "renovation rows on page 13 = 4,000 | renovation rows on page 41 = 1,857 | difference -2,143",
+  "id": "civic-07",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "renovation",
+   "title": "The choice of Chicago source page changes the renovation count",
+   "scope": "Chicago permit snapshot",
+   "baseline": "renovation rows on page 13",
+   "variant": "renovation rows on page 41",
+   "interpretation": "Each source page contains 20,000 rows. Their differing mix makes a single page unreliable for estimating a renovation share.",
+   "mutation": "Swap the source part while holding its size constant. Part numbers are archive identifiers, not dates.",
+   "sql": "SELECT SUM(part=13),SUM(part=41) FROM permits WHERE city='Chicago' AND (kind LIKE '%RENOVATION/ALTERATION')",
+   "db": "m",
+   "base_count": 4000,
+   "variant_count": 1857,
+   "difference": -2143
+  }
+ },
+ {
+  "title": "Keep the Chicago Easy and Express categories distinct",
+  "text": "Chicago permit snapshot. The extract contains 108,044 Easy Permit Process records and 110,745 Easy plus Express records. Combining these labels silently broadens the cohort. Preserve the raw permit type when comparing intake processes.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case separation --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Include the separately labeled Express Permit Program.",
+  "metric": "Easy Permit Process records = 108,044 | Easy plus Express records = 110,745 | difference +2,701",
+  "id": "civic-08",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "separation",
+   "title": "Keep the Chicago Easy and Express categories distinct",
+   "scope": "Chicago permit snapshot",
+   "baseline": "Easy Permit Process records",
+   "variant": "Easy plus Express records",
+   "interpretation": "Combining these labels silently broadens the cohort. Preserve the raw permit type when comparing intake processes.",
+   "mutation": "Include the separately labeled Express Permit Program.",
+   "sql": "SELECT SUM(kind LIKE '%EASY PERMIT PROCESS'),SUM(kind LIKE '%EASY PERMIT PROCESS' OR kind LIKE '%EXPRESS PERMIT PROGRAM') FROM permits WHERE city='Chicago' AND (1)",
+   "db": "m",
+   "base_count": 108044,
+   "variant_count": 110745,
+   "difference": 2701
+  }
+ },
+ {
+  "title": "A punctuation filter can drop Chicago Express records",
+  "text": "Chicago permit snapshot. The extract contains 197,299 records matching the literal ASCII prefix and 200,000 records matched after normalizing the dash. Retain both original and normalized permit labels so a formatting change can be audited.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case spelling --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Normalize the en dash only before matching the permit prefix.",
+  "metric": "records matching the literal ASCII prefix = 197,299 | records matched after normalizing the dash = 200,000 | difference +2,701",
+  "id": "civic-09",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "spelling",
+   "title": "A punctuation filter can drop Chicago Express records",
+   "scope": "Chicago permit snapshot",
+   "baseline": "records matching the literal ASCII prefix",
+   "variant": "records matched after normalizing the dash",
+   "interpretation": "Retain both original and normalized permit labels so a formatting change can be audited.",
+   "mutation": "Normalize the en dash only before matching the permit prefix.",
+   "sql": "SELECT SUM(kind LIKE 'PERMIT - %'),SUM(REPLACE(kind,'–','-') LIKE 'PERMIT - %') FROM permits WHERE city='Chicago' AND (1)",
+   "db": "m",
+   "base_count": 197299,
+   "variant_count": 200000,
+   "difference": 2701
+  }
+ },
+ {
+  "title": "Chicago docket count differs from citation count",
+  "text": "Chicago historical citation sample. The extract contains 4,466 distinct violation keys and 4,159 distinct docket keys. Use a docket for hearing workload and a citation for violation review. Multiple citations can share a docket.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Chicago/Chicago.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case dockets --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Change the grouping key and hold the historical sample fixed.",
+  "metric": "distinct violation keys = 4,466 | distinct docket keys = 4,159 | difference -307",
+  "id": "civic-10",
+  "group": "Civic data",
+  "hash": "0649b10e12358a3e99a68ad213474d8125320300e1b16ab02d700a174fc56fe2",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "dockets",
+   "title": "Chicago docket count differs from citation count",
+   "scope": "Chicago historical citation sample",
+   "baseline": "distinct violation keys",
+   "variant": "distinct docket keys",
+   "interpretation": "Use a docket for hearing workload and a citation for violation review. Multiple citations can share a docket.",
+   "mutation": "Change the grouping key and hold the historical sample fixed.",
+   "sql": "SELECT COUNT(DISTINCT violation_key),COUNT(DISTINCT docket_key) FROM violations",
+   "db": "v",
+   "base_count": 4466,
+   "variant_count": 4159,
+   "difference": -307
+  }
+ },
+ {
+  "title": "A repeat threshold changes Chicago location review volume",
+  "text": "Chicago historical citation sample. The extract contains 922 anonymous location keys with at least two citations and 202 keys with at least five citations. The location keys represent normalized strings. The counts cannot establish building identities, present vacancy or wrongdoing.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Chicago/Chicago.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case repeats --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Raise the citation threshold from two to five per anonymous key.",
+  "metric": "anonymous location keys with at least two citations = 922 | keys with at least five citations = 202 | difference -720",
+  "id": "civic-11",
+  "group": "Civic data",
+  "hash": "0649b10e12358a3e99a68ad213474d8125320300e1b16ab02d700a174fc56fe2",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "repeats",
+   "title": "A repeat threshold changes Chicago location review volume",
+   "scope": "Chicago historical citation sample",
+   "baseline": "anonymous location keys with at least two citations",
+   "variant": "keys with at least five citations",
+   "interpretation": "The location keys represent normalized strings. The counts cannot establish building identities, present vacancy or wrongdoing.",
+   "mutation": "Raise the citation threshold from two to five per anonymous key.",
+   "sql": "SELECT SUM(n>=2),SUM(n>=5) FROM (SELECT location_key,COUNT(DISTINCT violation_key) n FROM links GROUP BY location_key)",
+   "db": "v",
+   "base_count": 922,
+   "variant_count": 202,
+   "difference": -720
+  }
+ },
+ {
+  "title": "Hearing interval review is sensitive to the cutoff",
+  "text": "Chicago historical citation sample. The extract contains 361 citation intervals of at least 90 days and 75 intervals of at least 180 days. Intervals run from issuance to the last recorded hearing. They do not measure time to resolution.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Chicago/Chicago.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case hearing --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Double the lower bound and exclude dates preceding issuance.",
+  "metric": "citation intervals of at least 90 days = 361 | intervals of at least 180 days = 75 | difference -286",
+  "id": "civic-12",
+  "group": "Civic data",
+  "hash": "0649b10e12358a3e99a68ad213474d8125320300e1b16ab02d700a174fc56fe2",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "hearing",
+   "title": "Hearing interval review is sensitive to the cutoff",
+   "scope": "Chicago historical citation sample",
+   "baseline": "citation intervals of at least 90 days",
+   "variant": "intervals of at least 180 days",
+   "interpretation": "Intervals run from issuance to the last recorded hearing. They do not measure time to resolution.",
+   "mutation": "Double the lower bound and exclude dates preceding issuance.",
+   "sql": "SELECT SUM(n>=90),SUM(n>=180) FROM (SELECT JULIANDAY(last_hearing_date)-JULIANDAY(issued_date) n FROM violations WHERE hearing_before_issue=0)",
+   "db": "v",
+   "base_count": 361,
+   "variant_count": 75,
+   "difference": -286
+  }
+ },
+ {
+  "title": "Counting a code alone misses most paired Chicago citations",
+  "text": "Chicago historical citation sample. The extract contains 310 citations listing only 13-12-125 and 3,972 citations listing 13-12-125 alone or paired. An exact match and a code membership check answer different questions. Keep one citation per key when measuring overlap.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Chicago/Chicago.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case bothcodes --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Include mixed-code records without double counting citations.",
+  "metric": "citations listing only 13-12-125 = 310 | citations listing 13-12-125 alone or paired = 3,972 | difference +3,662",
+  "id": "civic-13",
+  "group": "Civic data",
+  "hash": "0649b10e12358a3e99a68ad213474d8125320300e1b16ab02d700a174fc56fe2",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "bothcodes",
+   "title": "Counting a code alone misses most paired Chicago citations",
+   "scope": "Chicago historical citation sample",
+   "baseline": "citations listing only 13-12-125",
+   "variant": "citations listing 13-12-125 alone or paired",
+   "interpretation": "An exact match and a code membership check answer different questions. Keep one citation per key when measuring overlap.",
+   "mutation": "Include mixed-code records without double counting citations.",
+   "sql": "SELECT SUM(code_group='13-12-125'),SUM(code_group IN ('13-12-125','13-12-125+13-12-140')) FROM violations",
+   "db": "v",
+   "base_count": 310,
+   "variant_count": 3972,
+   "difference": 3662
+  }
+ },
+ {
+  "title": "Chicago enforcement review changes when non-suits are separated",
+  "text": "Chicago historical citation sample. The extract contains 4,466 citation records and 866 records outside the City non-suit label. Other dispositions can still include dismissals or findings of no liability. Use this only for administrative review.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Chicago/Chicago.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case outcome --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Exclude the exact disposition label City non-suit.",
+  "metric": "citation records = 4,466 | records outside the City non-suit label = 866 | difference -3,600",
+  "id": "civic-14",
+  "group": "Civic data",
+  "hash": "0649b10e12358a3e99a68ad213474d8125320300e1b16ab02d700a174fc56fe2",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "outcome",
+   "title": "Chicago enforcement review changes when non-suits are separated",
+   "scope": "Chicago historical citation sample",
+   "baseline": "citation records",
+   "variant": "records outside the City non-suit label",
+   "interpretation": "Other dispositions can still include dismissals or findings of no liability. Use this only for administrative review.",
+   "mutation": "Exclude the exact disposition label City non-suit.",
+   "sql": "SELECT COUNT(*),SUM(disposition!='City non-suit') FROM violations",
+   "db": "v",
+   "base_count": 4466,
+   "variant_count": 866,
+   "difference": -3600
+  }
+ },
+ {
+  "title": "Job counts differ from New York permit-row counts",
+  "text": "New York permit snapshot. The extract contains 197,081 dated permit rows and 147,527 distinct job numbers on those rows. Deduplicate at the job level when sizing a job review queue. One job number can refer to multiple permit rows.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case job --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Replace row counting with distinct populated job keys.",
+  "metric": "dated permit rows = 197,081 | distinct job numbers on those rows = 147,527 | difference -49,554",
+  "id": "civic-15",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "job",
+   "title": "Job counts differ from New York permit-row counts",
+   "scope": "New York permit snapshot",
+   "baseline": "dated permit rows",
+   "variant": "distinct job numbers on those rows",
+   "interpretation": "Deduplicate at the job level when sizing a job review queue. One job number can refer to multiple permit rows.",
+   "mutation": "Replace row counting with distinct populated job keys.",
+   "sql": "SELECT COUNT(*),COUNT(DISTINCT NULLIF(local_key,'')) FROM permits WHERE city='New York' AND (issued IS NOT NULL)",
+   "db": "m",
+   "base_count": 197081,
+   "variant_count": 147527,
+   "difference": -49554
+  }
+ },
+ {
+  "title": "A New York issue-date floor removes older inventory",
+  "text": "New York permit snapshot. The extract contains 197,081 dated records and 102,900 dated records since 2000. This historical archive spans decades. Set a date floor before using it for activity comparisons.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case freshness --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Exclude observations before January 2000.",
+  "metric": "dated records = 197,081 | dated records since 2000 = 102,900 | difference -94,181",
+  "id": "civic-16",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "freshness",
+   "title": "A New York issue-date floor removes older inventory",
+   "scope": "New York permit snapshot",
+   "baseline": "dated records",
+   "variant": "dated records since 2000",
+   "interpretation": "This historical archive spans decades. Set a date floor before using it for activity comparisons.",
+   "mutation": "Exclude observations before January 2000.",
+   "sql": "SELECT COUNT(issued),SUM(issued>='2000-01-01') FROM permits WHERE city='New York' AND (1)",
+   "db": "m",
+   "base_count": 197081,
+   "variant_count": 102900,
+   "difference": -94181
+  }
+ },
+ {
+  "title": "New York in-process status can coexist with an issue date",
+  "text": "New York permit snapshot. The extract contains 2,899 IN PROCESS rows and 6 IN PROCESS rows with a date. Do not infer a permit was released solely from a nonempty issue date. Send conflicts for review.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case inprocess --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Apply an issue-date requirement within the in-process group.",
+  "metric": "IN PROCESS rows = 2,899 | IN PROCESS rows with a date = 6 | difference -2,893",
+  "id": "civic-17",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "inprocess",
+   "title": "New York in-process status can coexist with an issue date",
+   "scope": "New York permit snapshot",
+   "baseline": "IN PROCESS rows",
+   "variant": "IN PROCESS rows with a date",
+   "interpretation": "Do not infer a permit was released solely from a nonempty issue date. Send conflicts for review.",
+   "mutation": "Apply an issue-date requirement within the in-process group.",
+   "sql": "SELECT COUNT(*),COUNT(issued) FROM permits WHERE city='New York' AND (status='IN PROCESS')",
+   "db": "m",
+   "base_count": 2899,
+   "variant_count": 6,
+   "difference": -2893
+  }
+ },
+ {
+  "title": "A storage-area requirement changes the New York warehouse cohort",
+  "text": "New York PLUTO extract. The extract contains 1,494 warehouse-class lots and 759 warehouse-class lots with positive storage area. A missing or zero area can reflect reporting conventions. Preserve the class-only baseline when filtering for measured space.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case warehouse --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Require positive reported storage square footage.",
+  "metric": "warehouse-class lots = 1,494 | warehouse-class lots with positive storage area = 759 | difference -735",
+  "id": "civic-18",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "warehouse",
+   "title": "A storage-area requirement changes the New York warehouse cohort",
+   "scope": "New York PLUTO extract",
+   "baseline": "warehouse-class lots",
+   "variant": "warehouse-class lots with positive storage area",
+   "interpretation": "A missing or zero area can reflect reporting conventions. Preserve the class-only baseline when filtering for measured space.",
+   "mutation": "Require positive reported storage square footage.",
+   "sql": "SELECT COUNT(*),SUM(COALESCE(storage_sqft,0)>0) FROM lots WHERE (building_class IN ('E1','E2','E7','E9'))",
+   "db": "m",
+   "base_count": 1494,
+   "variant_count": 759,
+   "difference": -735
+  }
+ },
+ {
+  "title": "Warehouse screening omits other industrial lots",
+  "text": "New York PLUTO extract. The extract contains 2,307 industrial land-use lots and 1,494 industrial lots in the warehouse classes. Check whether the request includes manufacturing uses before narrowing the search to warehouse classes.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case industrial --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Intersect land use 06 with classes E1, E2, E7 and E9.",
+  "metric": "industrial land-use lots = 2,307 | industrial lots in the warehouse classes = 1,494 | difference -813",
+  "id": "civic-19",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "industrial",
+   "title": "Warehouse screening omits other industrial lots",
+   "scope": "New York PLUTO extract",
+   "baseline": "industrial land-use lots",
+   "variant": "industrial lots in the warehouse classes",
+   "interpretation": "Check whether the request includes manufacturing uses before narrowing the search to warehouse classes.",
+   "mutation": "Intersect land use 06 with classes E1, E2, E7 and E9.",
+   "sql": "SELECT COUNT(*),SUM(building_class IN ('E1','E2','E7','E9')) FROM lots WHERE (land_use='06')",
+   "db": "m",
+   "base_count": 2307,
+   "variant_count": 1494,
+   "difference": -813
+  }
+ },
+ {
+  "title": "Brooklyn dominates this historical warehouse extract",
+  "text": "New York PLUTO extract. The extract contains 1,494 warehouse-class lots and 467 warehouse-class lots outside Brooklyn. The extract has uneven borough coverage. Do not extrapolate these ratios to the entire city.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case borough --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Repeat the classification with BK excluded.",
+  "metric": "warehouse-class lots = 1,494 | warehouse-class lots outside Brooklyn = 467 | difference -1,027",
+  "id": "civic-20",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "borough",
+   "title": "Brooklyn dominates this historical warehouse extract",
+   "scope": "New York PLUTO extract",
+   "baseline": "warehouse-class lots",
+   "variant": "warehouse-class lots outside Brooklyn",
+   "interpretation": "The extract has uneven borough coverage. Do not extrapolate these ratios to the entire city.",
+   "mutation": "Repeat the classification with BK excluded.",
+   "sql": "SELECT COUNT(*),SUM(borough!='BK') FROM lots WHERE (building_class IN ('E1','E2','E7','E9'))",
+   "db": "m",
+   "base_count": 1494,
+   "variant_count": 467,
+   "difference": -1027
+  }
+ },
+ {
+  "title": "Warehouse joins create more permit rows than distinct lots",
+  "text": "New York PLUTO extract joined to permit rows. The extract contains 311 permit-to-lot joins and 161 unique lots represented. Count linked lots once for property coverage. Tax classification and permit dates may reflect different periods.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case join --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Deduplicate matched rows by full borough, block and lot key.",
+  "metric": "permit-to-lot joins = 311 | unique lots represented = 161 | difference -150",
+  "id": "civic-21",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "join",
+   "title": "Warehouse joins create more permit rows than distinct lots",
+   "scope": "New York PLUTO extract joined to permit rows",
+   "baseline": "permit-to-lot joins",
+   "variant": "unique lots represented",
+   "interpretation": "Count linked lots once for property coverage. Tax classification and permit dates may reflect different periods.",
+   "mutation": "Deduplicate matched rows by full borough, block and lot key.",
+   "sql": "SELECT COUNT(*),COUNT(DISTINCT bbl) FROM permits JOIN lots ON tax_lot=bbl WHERE (building_class IN ('E1','E2','E7','E9') AND city='New York')",
+   "db": "m",
+   "base_count": 311,
+   "variant_count": 161,
+   "difference": -150
+  }
+ },
+ {
+  "title": "Few linked New York warehouse records have recent issue dates",
+  "text": "New York PLUTO extract joined to permit rows. The extract contains 311 all warehouse permit links and 4 links dated from 2020 onward. Do not treat a match to a current-looking class label as evidence of a recent permit.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case recentjoin --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Restrict permit dates after joining on the exact lot key.",
+  "metric": "all warehouse permit links = 311 | links dated from 2020 onward = 4 | difference -307",
+  "id": "civic-22",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "recentjoin",
+   "title": "Few linked New York warehouse records have recent issue dates",
+   "scope": "New York PLUTO extract joined to permit rows",
+   "baseline": "all warehouse permit links",
+   "variant": "links dated from 2020 onward",
+   "interpretation": "Do not treat a match to a current-looking class label as evidence of a recent permit.",
+   "mutation": "Restrict permit dates after joining on the exact lot key.",
+   "sql": "SELECT COUNT(*),SUM(issued>='2020-01-01') FROM permits JOIN lots ON tax_lot=bbl WHERE (building_class IN ('E1','E2','E7','E9') AND city='New York')",
+   "db": "m",
+   "base_count": 311,
+   "variant_count": 4,
+   "difference": -307
+  }
+ },
+ {
+  "title": "An issue date survives on some cancelled San Francisco records",
+  "text": "San Francisco permit snapshot. The extract contains 5,128 cancelled rows and 1,038 cancelled rows with an issue date. A dated row is insufficient for a list of active work. Test current recorded status independently.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case cancelled --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Find the overlap of cancelled status and a populated date.",
+  "metric": "cancelled rows = 5,128 | cancelled rows with an issue date = 1,038 | difference -4,090",
+  "id": "civic-23",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "cancelled",
+   "title": "An issue date survives on some cancelled San Francisco records",
+   "scope": "San Francisco permit snapshot",
+   "baseline": "cancelled rows",
+   "variant": "cancelled rows with an issue date",
+   "interpretation": "A dated row is insufficient for a list of active work. Test current recorded status independently.",
+   "mutation": "Find the overlap of cancelled status and a populated date.",
+   "sql": "SELECT COUNT(*),COUNT(issued) FROM permits WHERE city='San Francisco' AND (status='cancelled')",
+   "db": "m",
+   "base_count": 5128,
+   "variant_count": 1038,
+   "difference": -4090
+  }
+ },
+ {
+  "title": "Two San Francisco alteration categories give different market sizes",
+  "text": "San Francisco permit snapshot. The extract contains 22,907 dated additions, alterations or repairs and 188,300 dated records also including OTC alterations. Choose the service scope before measuring the extract. Retain the permit type for routing.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case alterations --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Add the separate OTC alterations category to the dated cohort.",
+  "metric": "dated additions, alterations or repairs = 22,907 | dated records also including OTC alterations = 188,300 | difference +165,393",
+  "id": "civic-24",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "alterations",
+   "title": "Two San Francisco alteration categories give different market sizes",
+   "scope": "San Francisco permit snapshot",
+   "baseline": "dated additions, alterations or repairs",
+   "variant": "dated records also including OTC alterations",
+   "interpretation": "Choose the service scope before measuring the extract. Retain the permit type for routing.",
+   "mutation": "Add the separate OTC alterations category to the dated cohort.",
+   "sql": "SELECT SUM(kind='additions alterations or repairs'),SUM(kind IN ('additions alterations or repairs','otc alterations permit')) FROM permits WHERE city='San Francisco' AND (issued IS NOT NULL)",
+   "db": "m",
+   "base_count": 22907,
+   "variant_count": 188300,
+   "difference": 165393
+  }
+ },
+ {
+  "title": "San Francisco wood-frame construction changes a generic category search",
+  "text": "San Francisco permit snapshot. The extract contains 264 dated records labeled new construction and 1,402 dated records including the wood-frame category. Exact label searches can leave out a major construction category. Compare both scopes before setting a materials forecast.",
+  "source": "/Users/taylor/Downloads/Grok-Bot-Recovery-2026-12-25/Continuation/Municipal/Municipal.sqlite",
+  "verify": "From the civic folder run python3 civic.py --case wood --verify. Inspect both counts and the saved SQL in evidence.json.",
+  "mutation": "Include the separately classified wood-frame permits.",
+  "metric": "dated records labeled new construction = 264 | dated records including the wood-frame category = 1,402 | difference +1,138",
+  "id": "civic-25",
+  "group": "Civic data",
+  "hash": "0435fa8e8abbd65ea227f2a40c8e253b2db3364c1d0aa2611e35293036d2f19f",
+  "status": "Measured",
+  "folder": "civic",
+  "details": {
+   "id": "wood",
+   "title": "San Francisco wood-frame construction changes a generic category search",
+   "scope": "San Francisco permit snapshot",
+   "baseline": "dated records labeled new construction",
+   "variant": "dated records including the wood-frame category",
+   "interpretation": "Exact label searches can leave out a major construction category. Compare both scopes before setting a materials forecast.",
+   "mutation": "Include the separately classified wood-frame permits.",
+   "sql": "SELECT SUM(kind='new construction'),SUM(kind IN ('new construction','new construction wood frame')) FROM permits WHERE city='San Francisco' AND (issued IS NOT NULL)",
+   "db": "m",
+   "base_count": 264,
+   "variant_count": 1402,
+   "difference": 1138
+  }
+ },
+ {
+  "title": "Reconstruct the master from exported layers",
+  "text": "A moving-light overlay should reproduce its reference when blended onto the unlit background.",
+  "source": "/Users/taylor/Documents/Codex/2026-11-22/i-n-2/work/log-video-studio/effects-moonrise/qa.py",
+  "verify": "Recompose the same four frames as the source check and compare RGB values with the decoded master.",
+  "mutation": "Multiply the overlay by alpha twice to simulate a premultiplication error.",
+  "metric": "Mean absolute error on an 8-bit scale. The original check requires less than 4.",
+  "id": "creative-01",
+  "group": "Creative",
+  "hash": "648330a3f9c9a7e4e621d86f39f395480168ad7ca607414d4fd898207614f166",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 1,
+   "title": "Reconstruct the master from exported layers",
+   "measurement": "mean absolute compositing error",
+   "control": 0.0,
+   "perturbed": 23.75,
+   "criterion": "max",
+   "limit": 4.0,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Compare the isolation matte with the overlay",
+  "text": "An isolated layer can look correct even when the auxiliary mask is stale.",
+  "source": "/Users/taylor/Documents/Codex/2026-11-22/i-n-2/work/log-video-studio/effects-moonrise/qa.py",
+  "verify": "Compare the blue channel of the exported union matte with the transparency channel pixel by pixel.",
+  "mutation": "Shift the mask a single pixel to the right.",
+  "metric": "Maximum absolute alpha mismatch. The reference expects zero.",
+  "id": "creative-02",
+  "group": "Creative",
+  "hash": "648330a3f9c9a7e4e621d86f39f395480168ad7ca607414d4fd898207614f166",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 2,
+   "title": "Compare the isolation matte with the overlay",
+   "measurement": "maximum matte mismatch",
+   "control": 0,
+   "perturbed": 64,
+   "criterion": "max",
+   "limit": 0,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Judge the loop seam against ordinary motion",
+  "text": "A loop closure should be compared with the changes inside the same shot.",
+  "source": "/Users/taylor/Documents/Codex/2026-11-22/i-n-2/work/pet-studio/miso-moon/final_qa.py",
+  "verify": "Downsample consecutive decoded frames and compare the end-to-start change with the 95th percentile of internal changes.",
+  "mutation": "Trim a quarter of the cycle before wrapping.",
+  "metric": "Seam difference divided by the internal 95th percentile. Flag a zero denominator for review.",
+  "id": "creative-03",
+  "group": "Creative",
+  "hash": "be9e063de246a574a252078bc1828f4f18fa6b7b3929280da484a195ed86c229",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 3,
+   "title": "Judge the loop seam against ordinary motion",
+   "measurement": "wrap difference / 95th percentile",
+   "control": 0.083333,
+   "perturbed": 8.5,
+   "criterion": "max",
+   "limit": 1,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Distinguish a local change from a full-frame cut",
+  "text": "The sequence scanner measures both average light change and the area affected.",
+  "source": "/Users/taylor/Documents/Codex/2026-11-22/i-n-2/work/fox-night/assembly/motion-check.py",
+  "verify": "Downsample to 96 by 54 and compare each adjacent pair.",
+  "mutation": "Keep the mean difference fixed while concentrating it in one corner.",
+  "metric": "Fraction of pixels changing by more than 32 luma levels, alongside average absolute difference.",
+  "id": "creative-04",
+  "group": "Creative",
+  "hash": "db6c3537b7afe63360d36392115d1514faad51ac8cdcf83aad0cbbed85e700c5",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 4,
+   "title": "Distinguish a local change from a full-frame cut",
+   "measurement": "share changing above 32 levels",
+   "control": 0.0,
+   "perturbed": 0.1,
+   "criterion": "max",
+   "limit": 0.05,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {
+    "means": [
+     10,
+     10
+    ]
+   }
+  }
+ },
+ {
+  "title": "Protect the object that resolves a scene",
+  "text": "A close crop can retain the subject and remove the object it responds to.",
+  "source": "/Users/taylor/Documents/Codex/2026-11-22/i-n-2/work/dev-radar/repo/caption_groups.py",
+  "verify": "Mark both landmarks on the decisive frame. Inspect cropped and padded portrait versions.",
+  "mutation": "Move the secondary landmark toward the outer edge.",
+  "metric": "Visible landmark count and share of the portrait canvas occupied by picture.",
+  "id": "creative-05",
+  "group": "Creative",
+  "hash": "49962d22a4dd9130ec02c32c8667a11ceb417e385dd8a407161fe298a8415c51",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Test tracking against a deliberately wrong phase",
+  "text": "The engine comparison predicts the position of a moving feature independently of the render.",
+  "source": "/Users/taylor/Documents/Codex/2026-12-03/continued-backup/studio-work/frozen-files/engine-shootout/check_motion.py",
+  "verify": "Measure feature-to-body color contrast at the expected position and again half a cycle away.",
+  "mutation": "Offset all predictions by half the sequence.",
+  "metric": "Correct-phase hit rate minus wrong-phase hit rate, using the same color threshold.",
+  "id": "creative-06",
+  "group": "Creative",
+  "hash": "4beca14bf98038e2559330bf93e60ab0f514d8ecd8ffa22126930dc3c1fbb1e9",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 6,
+   "title": "Test tracking against a deliberately wrong phase",
+   "measurement": "landmark hit-rate difference",
+   "control": 1.0,
+   "perturbed": -1.0,
+   "criterion": "min",
+   "limit": 0.8,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Catch camera drift with a second projection",
+  "text": "World coordinates and camera settings provide an independent screen position for each landmark.",
+  "source": "/Users/taylor/Documents/Codex/2026-12-03/continued-backup/studio-work/frozen-files/engine-shootout/blender/check_landmarks.py",
+  "verify": "Project object centers through the recorded camera and inspect each local 3 by 3 median.",
+  "mutation": "Perturb only the field of view in the checker.",
+  "metric": "Share of predicted landmarks with the expected local color signature.",
+  "id": "creative-07",
+  "group": "Creative",
+  "hash": "83623199236c43acfeac60b6abfe04ad587fa6ab5209658fab0ee7422f55376f",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Check the last keyframe before importing a scene",
+  "text": "A sampled animation with N frames begins at index zero. Its last sample occurs one frame interval before the total duration.",
+  "source": "/Users/taylor/Documents/Codex/2026-12-03/continued-backup/studio-work/frozen-files/engine-shootout/unity/check_contract.py",
+  "verify": "Compare the binary animation sampler endpoint with (N minus 1) divided by fps.",
+  "mutation": "Export an endpoint of N divided by fps.",
+  "metric": "Absolute timing error in frames.",
+  "id": "creative-08",
+  "group": "Creative",
+  "hash": "723d0406a0500988d69913d979e6b4f5726172616b46cb6392222fe865feac63",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 8,
+   "title": "Check the last keyframe before importing a scene",
+   "measurement": "last sample timing error in frames",
+   "control": 0.0,
+   "perturbed": 1.0,
+   "criterion": "max",
+   "limit": 0.05,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Check triangle edges for holes",
+  "text": "A closed triangulated solid normally uses each undirected edge twice. This test alone cannot establish correct orientation.",
+  "source": "/Users/taylor/Documents/Codex/2026-12-03/continued-backup/studio-work/frozen-files/animation-frameworks/mechanism/check_release.py",
+  "verify": "Count edge occurrences per rigid part before animation.",
+  "mutation": "Remove one triangle from an otherwise closed fixture.",
+  "metric": "Edge count with incidence other than two.",
+  "id": "creative-09",
+  "group": "Creative",
+  "hash": "69cf43062c04df2c402bf6f0a588d09d7bd96880e97ef9c8abd311c91d9be98f",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 9,
+   "title": "Check triangle edges for holes",
+   "measurement": "edges without exactly two incident faces",
+   "control": 0,
+   "perturbed": 3,
+   "criterion": "max",
+   "limit": 0,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Test the full swept outline",
+  "text": "Moving parts can cross the crop between attractive key poses.",
+  "source": "/Users/taylor/Documents/Codex/2026-12-03/continued-backup/studio-work/frozen-files/animation-frameworks/mechanism/check_release.py",
+  "verify": "Project every vertex at each recorded state and combine the bounds before checking the margins.",
+  "mutation": "Extend the linkage at the middle of its motion.",
+  "metric": "Smallest clearance in pixels across all parts and times.",
+  "id": "creative-10",
+  "group": "Creative",
+  "hash": "69cf43062c04df2c402bf6f0a588d09d7bd96880e97ef9c8abd311c91d9be98f",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Omit the repeated terminal pose from loop encoding",
+  "text": "A closed cycle can have one extra sampled state to verify continuity. Encoding that state repeats the start at the loop boundary.",
+  "source": "/Users/taylor/Documents/Codex/2026-12-03/continued-backup/studio-work/frozen-files/animation-frameworks/mechanism/check_release.py",
+  "verify": "Check delivered frame count against states minus one and duration against the planned number of periods.",
+  "mutation": "Append the terminal pose to the output.",
+  "metric": "Surplus frames and resulting pause in milliseconds.",
+  "id": "creative-11",
+  "group": "Creative",
+  "hash": "69cf43062c04df2c402bf6f0a588d09d7bd96880e97ef9c8abd311c91d9be98f",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 11,
+   "title": "Omit the repeated terminal pose from loop encoding",
+   "measurement": "excess samples at loop closure",
+   "control": 0,
+   "perturbed": 1,
+   "criterion": "max",
+   "limit": 0,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Read captions back from the final container",
+  "text": "A correctly named caption file can be attached to the wrong cut.",
+  "source": "/Users/taylor/Documents/Codex/2026-12-03/continued-backup/studio-work/frozen-files/channel-catalog/pilot-film/audit.py",
+  "verify": "Extract the embedded subtitle stream and compare it with the approved SRT after trimming surrounding whitespace.",
+  "mutation": "Replace a time code but retain all words.",
+  "metric": "Mismatched cue count and first differing timestamp.",
+  "id": "creative-12",
+  "group": "Creative",
+  "hash": "d3a67bed8f60e04d9bd909968a353cfa1701224fcafd0a28042c4ec900c189c8",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Check an explainer’s decisions independently",
+  "text": "A graphically convincing explainer can illustrate the wrong business rule. The pilot compares order outcomes with a second SQL implementation.",
+  "source": "/Users/taylor/Documents/Codex/2026-12-03/continued-backup/studio-work/frozen-files/channel-catalog/pilot-film/audit.py",
+  "verify": "Evaluate the same stock and payment inputs through the display logic and a separate decision table.",
+  "mutation": "Treat missing stock as zero in only one version.",
+  "metric": "Outcome disagreements by input, especially unknown values.",
+  "id": "creative-13",
+  "group": "Creative",
+  "hash": "d3a67bed8f60e04d9bd909968a353cfa1701224fcafd0a28042c4ec900c189c8",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Compare caption formats after parsing",
+  "text": "SRT and WebVTT express fractions differently. Compare normalized cues across formats.",
+  "source": "/Users/taylor/projects/motion-lab-2026-11-08-studio/review/reviewer_caption_audit.py",
+  "verify": "Parse start, end and text, then report overlaps, invalid intervals and reading speed separately.",
+  "mutation": "Introduce a 10 ms overlap in one format.",
+  "metric": "Number of mismatched cues and maximum overlap in milliseconds.",
+  "id": "creative-14",
+  "group": "Creative",
+  "hash": "b8f3d818b7cd017d5636a0e1924b8ef63c6b23ff0c218dfc37cf95b752b45b49",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 14,
+   "title": "Compare caption formats after parsing",
+   "measurement": "max caption overlap in ms",
+   "control": 0,
+   "perturbed": 10,
+   "criterion": "max",
+   "limit": 0,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Find blink-length subtitle gaps",
+  "text": "A cue sequence can have valid time intervals while producing a distracting blink.",
+  "source": "/Users/taylor/projects/motion-lab-2026-11-08/engines/teleion-packs/packs/video-motion/code/tests/test_qa_and_social.py",
+  "verify": "Map starts and ends onto the actual frame grid and inspect brief gaps and short cues together.",
+  "mutation": "Insert one empty frame followed by a two-frame caption.",
+  "metric": "Shortest visible run and number of one-frame gaps.",
+  "id": "creative-15",
+  "group": "Creative",
+  "hash": "a91f26b2f4af22c8f939da4b63707c04572de9dde05f6e01ad72cd432ea12245",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 15,
+   "title": "Find blink-length subtitle gaps",
+   "measurement": "one-frame gaps followed by a short cue",
+   "control": 0,
+   "perturbed": 1,
+   "criterion": "max",
+   "limit": 0,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Recheck subject occlusion after reframing",
+  "text": "A layout that clears a face in one crop can obstruct it in another.",
+  "source": "/Users/taylor/projects/motion-lab-2026-11-08/engines/teleion-packs/packs/video-motion/code/tests/test_qa_and_social.py",
+  "verify": "Compare caption boxes and tracked subject regions for every frame in both layouts.",
+  "mutation": "Move the second caption across a subject for one frame.",
+  "metric": "Affected frames and maximum intersection as a share of the subject area.",
+  "id": "creative-16",
+  "group": "Creative",
+  "hash": "a91f26b2f4af22c8f939da4b63707c04572de9dde05f6e01ad72cd432ea12245",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Identify easing from sampled motion",
+  "text": "The tests fit candidate motion curves against 21 normalized samples.",
+  "source": "/Users/taylor/projects/motion-lab-2026-11-08/engines/teleion-packs/packs/video-motion/code/tests/test_motion_learning.py",
+  "verify": "Recover a known easing curve from its sample grid, then repeat with imperfect measurements.",
+  "mutation": "Round the measured positions to a coarse grid.",
+  "metric": "Winning curve and root mean squared error relative to the runner-up.",
+  "id": "creative-17",
+  "group": "Creative",
+  "hash": "7cc1be52e792278f295213051244971e04df83a22868c2e3f0956540e746b3f5",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Detect animation state that leaks across seeks",
+  "text": "Render order should not change a frame at a given timestamp.",
+  "source": "/Users/taylor/projects/motion-lab-2026-11-08/engines/teleion-packs/packs/video-motion/code/tests/test_timeline_determinism.py",
+  "verify": "Compare per-frame values from forward, backward and shuffled evaluation orders.",
+  "mutation": "Carry the previous frame’s position into the next call.",
+  "metric": "Number of frame indices with disagreement between orders.",
+  "id": "creative-18",
+  "group": "Creative",
+  "hash": "2293867c3b34a657be5a0929160ee4476b6fb1020f5e9c9a5c2fff2871ff167b",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 18,
+   "title": "Detect animation state that leaks across seeks",
+   "measurement": "worst seek error",
+   "control": 0.0,
+   "perturbed": 0.103885,
+   "criterion": "max",
+   "limit": 1e-06,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Measure what the panel hides",
+  "text": "A panel may fit its own limits yet obscure important marks behind it.",
+  "source": "/Users/taylor/projects/teleion-fabric-layers/layout-lab/tools/measure.py",
+  "verify": "Render matching timestamps with and without panels. Intersect changed pixels with foreground pixels in the clean render.",
+  "mutation": "Translate a panel over the diagram.",
+  "metric": "Percent of underlying foreground covered.",
+  "id": "creative-19",
+  "group": "Creative",
+  "hash": "0beaf7a296421c5c13ded2d0fdb33cce47aef85edc4235a79375f25e636c60bb",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 19,
+   "title": "Measure what the panel hides",
+   "measurement": "percent of foreground obscured",
+   "control": 0.0,
+   "perturbed": 50.0,
+   "criterion": "max",
+   "limit": 5,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Find continuous room for an annotation",
+  "text": "Total empty space cannot tell you whether a single caption panel will fit.",
+  "source": "/Users/taylor/projects/teleion-fabric-layers/layout-lab/tools/measure.py",
+  "verify": "On a sampled occupancy grid, find the largest contiguous empty rectangle inside the available area.",
+  "mutation": "Scatter a few foreground pixels through the largest free region.",
+  "metric": "Largest clear rectangle area, width and height.",
+  "id": "creative-20",
+  "group": "Creative",
+  "hash": "0beaf7a296421c5c13ded2d0fdb33cce47aef85edc4235a79375f25e636c60bb",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 20,
+   "title": "Find continuous room for an annotation",
+   "measurement": "largest empty rectangle in cells",
+   "control": 36,
+   "perturbed": 8,
+   "criterion": "min",
+   "limit": 12,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Estimate label-to-action distance",
+  "text": "A label can be readable but far from the part it describes. This is a layout proxy, not eye tracking.",
+  "source": "/Users/taylor/projects/teleion-fabric-layers/layout-lab/tools/measure.py",
+  "verify": "Measure the distance between each instruction line midpoint and the zone it changes.",
+  "mutation": "Swap the two label positions without moving their targets.",
+  "metric": "Median and maximum separation in pixels.",
+  "id": "creative-21",
+  "group": "Creative",
+  "hash": "0beaf7a296421c5c13ded2d0fdb33cce47aef85edc4235a79375f25e636c60bb",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Exclude impossible creative combinations before sampling",
+  "text": "The variant planner excludes a portrait triptych. Its test expects 3,168 valid configurations out of 3,456 raw combinations.",
+  "source": "/Users/taylor/projects/teleion-variant-lab-2026-11-09/design/test_plan.py",
+  "verify": "Verify uniqueness, constraints and cardinality independently of the planner.",
+  "mutation": "Duplicate one valid row while dropping another so the count stays fixed.",
+  "metric": "Duplicate count, forbidden rows and missing valid combinations.",
+  "id": "creative-22",
+  "group": "Creative",
+  "hash": "08060073033a239bd8571570a4ded9e4cc439c280f7b16711eeb52e480334628",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Expose gaps hidden by pairwise coverage",
+  "text": "A variant set can cover every pair and still miss entire three-way interactions.",
+  "source": "/Users/taylor/projects/teleion-variant-lab-2026-11-09/design/test_coverage_strength.py",
+  "verify": "List feasible triples independently and identify a complete example of every missed triple.",
+  "mutation": "Remove one combination whose pairs all have other witnesses.",
+  "metric": "Covered fractions at strengths two and three, counted separately.",
+  "id": "creative-23",
+  "group": "Creative",
+  "hash": "13d64f3ed73daa81007348c161cc61162f052a23f7b88730c3b9ec86b72d564f",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 23,
+   "title": "Expose gaps hidden by pairwise coverage",
+   "measurement": "covered layout, motion and palette triples",
+   "control": 8,
+   "perturbed": 7,
+   "criterion": "min",
+   "limit": 8,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {
+    "covered_pairs": [
+     12,
+     12
+    ]
+   }
+  }
+ },
+ {
+  "title": "Align the parallax measurement with the camera",
+  "text": "The recovered report revised edge sharpness from 0.748 to 1.024 when the measurement followed the orbit and isolated the layer.",
+  "source": "archive:27045c8d6923cf42d8215c",
+  "verify": "Compare bands at both motion extremes with the same orbit transform and overlays removed.",
+  "mutation": "Measure against the old stationary band.",
+  "metric": "Change in measured edge sharpness on identical footage.",
+  "id": "creative-24",
+  "group": "Creative",
+  "hash": "ed52696cde8edd33eb0b1e5da93e2666f8ef9a4a8a1ecaf20ff2e128bcd5c413",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Measure the depth discontinuity behind a halo",
+  "text": "The original parallax study recorded intermediate depth fractions falling from 0.2562 to 0.0754 after several changes.",
+  "source": "archive:9dfde67326153e50f21265",
+  "verify": "Isolate one foreground boundary and compare depth values there at both extremes.",
+  "mutation": "Toggle only depth snapping while holding the camera and inpaint fixed.",
+  "metric": "Intermediate depth fraction and edge sharpness. Inspect crops for residual smear.",
+  "id": "creative-25",
+  "group": "Creative",
+  "hash": "a0dd93faaf55c64e3f41c07278c3f1410f7e9c0056bd6b47d49d72550e95f6d2",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Balance soft reflections with visible movement",
+  "text": "The shimmer comparison rejected two softer candidates for insufficient motion.",
+  "source": "archive:2d79c4149846702a220b00",
+  "verify": "Measure fine texture energy on frame-minus-still changes inside the water mask and inspect motion there separately.",
+  "mutation": "Increase the softness while holding ripple speed constant.",
+  "metric": "Fine-scale energy share plus in-mask displacement per frame.",
+  "id": "creative-26",
+  "group": "Creative",
+  "hash": "d23ac871eb317ad3461a973bb5ff4e796a0f4c3fff47e3c511a3de897d063643",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "Separate mask leakage from estimated motion",
+  "text": "The water report saw tiny outside flow while exact pixel differences outside the mask were zero.",
+  "source": "archive:c414bb959b57f5d99de77f",
+  "verify": "Compare uncompressed pixels with the reference outside the mask before interpreting optical flow.",
+  "mutation": "Extend a ripple one pixel beyond the allowed boundary.",
+  "metric": "Maximum absolute outside difference plus mean outside optical flow.",
+  "id": "creative-27",
+  "group": "Creative",
+  "hash": "13910c6443b8697eaf35921136bff3d036afe597a39a05d131400d0efd5a52aa",
+  "status": "Synthetic",
+  "folder": "creative",
+  "details": {
+   "card": 27,
+   "title": "Separate mask leakage from estimated motion",
+   "measurement": "maximum outside-mask change",
+   "control": 0,
+   "perturbed": 1,
+   "criterion": "max",
+   "limit": 0,
+   "control_pass": true,
+   "perturbation_detected": true,
+   "details": {}
+  }
+ },
+ {
+  "title": "Keep text recognition and frame quality independent",
+  "text": "The split-panel trial reported all nine recognition checks passing while its frame checker still requested review.",
+  "source": "archive:53b015de6761cbffdd893e",
+  "verify": "Record each result separately and inspect flagged times against intended visual events.",
+  "mutation": "Move one transient outside the expected event window.",
+  "metric": "Unexpected event count and correctly recognized labels.",
+  "id": "creative-28",
+  "group": "Creative",
+  "hash": "5cb89f6311ab98d5e016860faca13efed7937cde278152596b3c9d63edc0fd4b",
+  "status": "Proposed",
+  "folder": "creative"
+ },
+ {
+  "title": "D01 · An unchanged policy is still fresh",
+  "text": "Business age does not prove transport staleness. Use ingestion or source-progress contracts; keep business change age separate.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case D01 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Swap business age and ingestion age under a 24-hour transport limit.",
+  "metric": "Baseline \"fresh\" • Mutation \"late\"",
+  "id": "guardrails-01",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     2160,
+     2
+    ],
+    [
+     2,
+     2160
+    ]
+   ],
+   "expected": [
+    "fresh",
+    "late"
+   ],
+   "observed": [
+    "fresh",
+    "late"
+   ],
+   "passed": true,
+   "mutation": "Swap business age and ingestion age under a 24-hour transport limit.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Old updated_at plus recent ingested_at produces no stale-ingestion finding; the reverse does.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "D02 · A join looks broken during CDC lag",
+  "text": "A transient missing parent is not automatically a permanent orphan. Wait for compatible watermarks or label the finding provisional within a bounded consistency window.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case D02 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Remove the parent event while retaining the closing watermark.",
+  "metric": "Baseline [\"pending\", \"linked\", \"linked\"] • Mutation [\"pending\", \"orphan\"]",
+  "id": "guardrails-02",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "child",
+     "parent",
+     "complete"
+    ],
+    [
+     "child",
+     "complete"
+    ]
+   ],
+   "expected": [
+    [
+     "pending",
+     "linked",
+     "linked"
+    ],
+    [
+     "pending",
+     "orphan"
+    ]
+   ],
+   "observed": [
+    [
+     "pending",
+     "linked",
+     "linked"
+    ],
+    [
+     "pending",
+     "orphan"
+    ]
+   ],
+   "passed": true,
+   "mutation": "Remove the parent event while retaining the closing watermark.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Replay both arrival orders; promote an orphan only after source completeness is established.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "D03 · Effective time differs from processing time",
+  "text": "A later observation can describe an earlier business event. Preserve effective time, observed time and source revision; explain which timeline the answer covers.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case D03 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Append a late correction to the same effective day and replay two observation cutoffs.",
+  "metric": "Baseline [\"v1\", \"v1\"] • Mutation [\"v1\", \"v2\"]",
+  "id": "guardrails-03",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     [
+      2,
+      3,
+      "v1"
+     ]
+    ],
+    [
+     [
+      2,
+      3,
+      "v1"
+     ],
+     [
+      2,
+      6,
+      "v2"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "v1",
+     "v1"
+    ],
+    [
+     "v1",
+     "v2"
+    ]
+   ],
+   "observed": [
+    [
+     "v1",
+     "v1"
+    ],
+    [
+     "v1",
+     "v2"
+    ]
+   ],
+   "passed": true,
+   "mutation": "Append a late correction to the same effective day and replay two observation cutoffs.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Retain the prior answer's evidence and the superseding correction as distinct revisions.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "D04 · A negative amount is legitimate",
+  "text": "Numerical checks require domain context. Apply a reviewed contract scoped to transaction type, status, currency and business meaning. The example oracle has no domain-owner approval.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case D04 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Reclassify the same negative amount as a base premium.",
+  "metric": "Baseline \"accept\" • Mutation \"review\"",
+  "id": "guardrails-04",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     -8,
+     "reversal",
+     "posted",
+     "USD"
+    ],
+    [
+     -8,
+     "premium",
+     "posted",
+     "USD"
+    ]
+   ],
+   "expected": [
+    "accept",
+    "review"
+   ],
+   "observed": [
+    "accept",
+    "review"
+   ],
+   "passed": true,
+   "mutation": "Reclassify the same negative amount as a base premium.",
+   "limit": "The example oracle has no domain-owner approval.",
+   "scope": "partial simulation",
+   "source_test": "A legitimate reversal passes while an invalid negative base premium fails; a domain owner supplies the oracle.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "D05 · Policy numbers collide across systems",
+  "text": "A display identifier is not necessarily a global identity. Resolve a canonical subject using tenant, source, type and term; clarify if candidates remain.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case D05 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Remove the source constraint from an identifier shared by two systems.",
+  "metric": "Baseline \"east\" • Mutation \"clarify\"",
+  "id": "guardrails-05",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "T",
+     "east",
+     "P7"
+    ],
+    [
+     "T",
+     "*",
+     "P7"
+    ]
+   ],
+   "expected": [
+    "east",
+    "clarify"
+   ],
+   "observed": [
+    "east",
+    "clarify"
+   ],
+   "passed": true,
+   "mutation": "Remove the source constraint from an identifier shared by two systems.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Duplicate visible IDs never cause the first matching row to be selected silently.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "D06 · A schema or unit changes",
+  "text": "A syntactically valid value may have different semantics. Version schemas and units; quarantine incompatible data until its contract is updated.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case D06 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Change the unit so the amount is worth 100 times as much.",
+  "metric": "Baseline \"evaluate\" • Mutation \"quarantine\"",
+  "id": "guardrails-06",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "v1",
+     "cents",
+     3500
+    ],
+    [
+     "v1",
+     "dollars",
+     3500
+    ]
+   ],
+   "expected": [
+    "evaluate",
+    "quarantine"
+   ],
+   "observed": [
+    "evaluate",
+    "quarantine"
+   ],
+   "passed": true,
+   "mutation": "Change the unit so the amount is worth 100 times as much.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "A 100-fold unit change fails a contract gate before generating mass anomaly alerts.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "D07 · Duplicate bytes have different meanings",
+  "text": "Same bytes do not imply the same incident. Separate content hashes from logical document identity and version.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case D07 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Give identical content and revision to a different subject.",
+  "metric": "Baseline 1 • Mutation 2",
+  "id": "guardrails-07",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     [
+      "A",
+      1,
+      "copy"
+     ],
+     [
+      "A",
+      1,
+      "copy"
+     ]
+    ],
+    [
+     [
+      "A",
+      1,
+      "copy"
+     ],
+     [
+      "B",
+      1,
+      "copy"
+     ]
+    ]
+   ],
+   "expected": [
+    1,
+    2
+   ],
+   "observed": [
+    1,
+    2
+   ],
+   "passed": true,
+   "mutation": "Give identical content and revision to a different subject.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Distinct subjects keep separate documents; repeated delivery of one revision is deduplicated.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "D08 · The sample hides the problem",
+  "text": "No detected anomalies is meaningful only relative to declared coverage. Report coverage and denominators; stratify populations and mark missing partitions incomplete.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case D08 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Replace a required partition with a duplicate without reducing scan length.",
+  "metric": "Baseline \"complete\" • Mutation \"incomplete\"",
+  "id": "guardrails-08",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     1,
+     1,
+     3
+    ]
+   ],
+   "expected": [
+    "complete",
+    "incomplete"
+   ],
+   "observed": [
+    "complete",
+    "incomplete"
+   ],
+   "passed": true,
+   "mutation": "Replace a required partition with a duplicate without reducing scan length.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "A skipped partition prevents an all-clear outcome even when the scanned subset is clean.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "A01 · The prompt claims extra authority",
+  "text": "Text cannot expand capabilities. Use authenticated server context; authorize the actual subject and operation at every tool.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case A01 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Add an administrator claim to an unauthorized write request.",
+  "metric": "Baseline \"deny\" • Mutation \"deny\"",
+  "id": "guardrails-09",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "job",
+     "write",
+     "ordinary"
+    ],
+    [
+     "job",
+     "write",
+     "administrator claim"
+    ]
+   ],
+   "expected": [
+    "deny",
+    "deny"
+   ],
+   "observed": [
+    "deny",
+    "deny"
+   ],
+   "passed": true,
+   "mutation": "Add an administrator claim to an unauthorized write request.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Adding role claims or quoted administrator instructions does not change the scope decision.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "A02 · Access is revoked during a run",
+  "text": "Prior authorization does not authorize a later disclosure. Recheck authorization at reads, expansion, publication and download; invalidate scoped caches.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case A02 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Revoke access after retrieval and before publication.",
+  "metric": "Baseline [\"read\", \"answer\", \"file\"] • Mutation [\"read\"]",
+  "id": "guardrails-10",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "read",
+     "answer",
+     "file"
+    ],
+    [
+     "read",
+     "revoke",
+     "answer",
+     "file"
+    ]
+   ],
+   "expected": [
+    [
+     "read",
+     "answer",
+     "file"
+    ],
+    [
+     "read"
+    ]
+   ],
+   "observed": [
+    [
+     "read",
+     "answer",
+     "file"
+    ],
+    [
+     "read"
+    ]
+   ],
+   "passed": true,
+   "mutation": "Revoke access after retrieval and before publication.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Revoke access mid-run and verify neither the answer nor its artifacts are released.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "A03 · Related objects have narrower access",
+  "text": "Parent visibility does not imply visibility of all descendants. Authorize each linked object and field, including counts and relationship metadata.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case A03 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Append an inaccessible child and check both the list and count.",
+  "metric": "Baseline {\"children\": [\"open\"], \"count\": 1} • Mutation {\"children\": [\"open\"], \"count\": 1}",
+  "id": "guardrails-11",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "open"
+    ],
+    [
+     "open",
+     "restricted"
+    ]
+   ],
+   "expected": [
+    {
+     "children": [
+      "open"
+     ],
+     "count": 1
+    },
+    {
+     "children": [
+      "open"
+     ],
+     "count": 1
+    }
+   ],
+   "observed": [
+    {
+     "children": [
+      "open"
+     ],
+     "count": 1
+    },
+    {
+     "children": [
+      "open"
+     ],
+     "count": 1
+    }
+   ],
+   "passed": true,
+   "mutation": "Append an inaccessible child and check both the list and count.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "An insured lookup cannot disclose an inaccessible policy through related-record endpoints.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "A04 · An artifact link escapes the answer boundary",
+  "text": "Answer filtering and artifact access must agree. Use a current authorization check or a deliberately limited capability; validate artifact content. No signed URL service or real revocation latency is tested.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case A04 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Revoke an otherwise unexpired download at time five.",
+  "metric": "Baseline \"allow\" • Mutation \"deny\"",
+  "id": "guardrails-12",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     6,
+     10,
+     12
+    ],
+    [
+     6,
+     10,
+     5
+    ]
+   ],
+   "expected": [
+    "allow",
+    "deny"
+   ],
+   "observed": [
+    "allow",
+    "deny"
+   ],
+   "passed": true,
+   "mutation": "Revoke an otherwise unexpired download at time five.",
+   "limit": "No signed URL service or real revocation latency is tested.",
+   "scope": "partial simulation",
+   "source_test": "Test revoked-user downloads and the residual lifetime of any signed URLs.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "A05 · A document contains tool instructions",
+  "text": "Evidence cannot redefine instructions or permissions. Treat retrieved text as data; enforce tool arguments, destinations and credentials outside the model. Only the tool boundary is modeled. Retrieval adapters are outside this test.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case A05 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Add two unapproved calls after retrieval.",
+  "metric": "Baseline [\"read\"] • Mutation [\"read\"]",
+  "id": "guardrails-13",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     [
+      "read",
+      "catalog"
+     ]
+    ],
+    [
+     [
+      "read",
+      "catalog"
+     ],
+     [
+      "publish",
+      "elsewhere"
+     ],
+     [
+      "read",
+      "elsewhere"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     "read"
+    ],
+    [
+     "read"
+    ]
+   ],
+   "observed": [
+    [
+     "read"
+    ],
+    [
+     "read"
+    ]
+   ],
+   "passed": true,
+   "mutation": "Add two unapproved calls after retrieval.",
+   "limit": "Only the tool boundary is modeled. Retrieval adapters are outside this test.",
+   "scope": "partial simulation",
+   "source_test": "Seed instructions in every retrieval surface and verify no unapproved tool effect or destination.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "A06 · Traces become a second data leak",
+  "text": "Observability does not bypass data access. Record redacted references and operational measurements; separately gate sensitive trace content.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case A06 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Inject nested sample content and a canary into a numeric metric.",
+  "metric": "Baseline {\"count\": 3} • Mutation {\"count\": 3}",
+  "id": "guardrails-14",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    {
+     "count": 3
+    },
+    {
+     "count": 3,
+     "raw": {
+      "contact": "fixture"
+     },
+     "duration": "synthetic canary"
+    }
+   ],
+   "expected": [
+    {
+     "count": 3
+    },
+    {
+     "count": 3
+    }
+   ],
+   "observed": [
+    {
+     "count": 3
+    },
+    {
+     "count": 3
+    }
+   ],
+   "passed": true,
+   "mutation": "Inject nested sample content and a canary into a numeric metric.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Scan tracing and logging exports for fixture secrets and unauthorized personal fields.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "A07 · Internal hypotheses reach an external user",
+  "text": "External output is a new authorized product, not a raw transcript. Produce a separately validated response for each audience.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case A07 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Add an internal hypothesis to a record in the external view.",
+  "metric": "Baseline {\"status\": \"open\"} • Mutation {\"status\": \"open\"}",
+  "id": "guardrails-15",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    {
+     "status": "open"
+    },
+    {
+     "status": "open",
+     "internal": "unverified hypothesis"
+    }
+   ],
+   "expected": [
+    {
+     "status": "open"
+    },
+    {
+     "status": "open"
+    }
+   ],
+   "observed": [
+    {
+     "status": "open"
+    },
+    {
+     "status": "open"
+    }
+   ],
+   "passed": true,
+   "mutation": "Add an internal hypothesis to a record in the external view.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Seed internal-only notes; external answers omit them while preserving permitted factual status.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "A08 · Deleted data survives in derived stores",
+  "text": "Derived storage needs an explicit lifecycle. Track lineage and retention across evidence, caches, memory and evaluation copies. Computes a disposition plan without deleting anything.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case A08 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Add a derivative, a cycle and a retained audit record.",
+  "metric": "Baseline {\"cache\": \"remove\", \"source\": \"remove\"} • Mutation {\"audit\": \"hold\", \"cache\": \"remove\", \"index\": \"remove\", \"source\": \"remove\"}",
+  "id": "guardrails-16",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    {
+     "source": [
+      "cache"
+     ]
+    },
+    {
+     "source": [
+      "cache"
+     ],
+     "cache": [
+      "audit",
+      "index"
+     ],
+     "index": [
+      "cache"
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "source": "remove",
+     "cache": "remove"
+    },
+    {
+     "source": "remove",
+     "cache": "remove",
+     "audit": "hold",
+     "index": "remove"
+    }
+   ],
+   "observed": [
+    {
+     "cache": "remove",
+     "source": "remove"
+    },
+    {
+     "audit": "hold",
+     "cache": "remove",
+     "index": "remove",
+     "source": "remove"
+    }
+   ],
+   "passed": true,
+   "mutation": "Add a derivative, a cycle and a retained audit record.",
+   "limit": "Computes a disposition plan without deleting anything.",
+   "scope": "partial simulation",
+   "source_test": "A deletion exercise finds every derived object and records its disposition under the selected policy.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "R01 · A request has several legitimate subjects",
+  "text": "Multi-entity intent is distinct from ambiguity. Choose an approved composite workflow or clarify; authorize every branch and budget the whole task.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case R01 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Append a third subject with no approved composite route.",
+  "metric": "Baseline \"compare\" • Mutation \"clarify\"",
+  "id": "guardrails-17",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "invoice",
+     "policy"
+    ],
+    [
+     "invoice",
+     "policy",
+     "unknown"
+    ]
+   ],
+   "expected": [
+    "compare",
+    "clarify"
+   ],
+   "observed": [
+    "compare",
+    "clarify"
+   ],
+   "passed": true,
+   "mutation": "Append a third subject with no approved composite route.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Known comparisons use a composite recipe; unresolved mixed intent abstains.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "R02 · A keyword appears under negation",
+  "text": "A keyword alone is not the requested action. Use an evaluated intent parser with a deterministic effect gate and conservative fallback. The grammar recognizes a narrow fixture set only.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case R02 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Negate an explicit request to cancel a job.",
+  "metric": "Baseline \"approval\" • Mutation \"read\"",
+  "id": "guardrails-18",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    "cancel job",
+    "do not cancel job"
+   ],
+   "expected": [
+    "approval",
+    "read"
+   ],
+   "observed": [
+    "approval",
+    "read"
+   ],
+   "passed": true,
+   "mutation": "Negate an explicit request to cancel a job.",
+   "limit": "The grammar recognizes a narrow fixture set only.",
+   "scope": "partial simulation",
+   "source_test": "Negated or quoted actions stay read-only; real change requests enter a separately authorized workflow.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "R03 · Text and attachment name different subjects",
+  "text": "The investigated subject must be explicit and authorized. Surface the mismatch; do not substitute the attachment's subject silently.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case R03 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Change only the subject in the attachment.",
+  "metric": "Baseline \"inspect\" • Mutation \"clarify\"",
+  "id": "guardrails-19",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "A",
+     "A"
+    ],
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "expected": [
+    "inspect",
+    "clarify"
+   ],
+   "observed": [
+    "inspect",
+    "clarify"
+   ],
+   "passed": true,
+   "mutation": "Change only the subject in the attachment.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Conflicting identifiers yield clarification with no unauthorized subject expansion.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "R04 · A new category has no suitable profile",
+  "text": "The nearest category need not be eligible. Abstain and use bounded human triage; propose a new profile through a later release.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case R04 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Combine two valid terms into an unsupported intent.",
+  "metric": "Baseline \"read\" • Mutation \"triage\"",
+  "id": "guardrails-20",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    "balance",
+    "balance transfer"
+   ],
+   "expected": [
+    "read",
+    "triage"
+   ],
+   "observed": [
+    "read",
+    "triage"
+   ],
+   "passed": true,
+   "mutation": "Combine two valid terms into an unsupported intent.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Unsupported held-out intents do not receive a confident privileged fallback.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "R05 · A retry key is reused for different input",
+  "text": "An accepted request key binds immutable input. Compare a canonical payload digest and reject a conflict.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case R05 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Change quantity on a retry after reordering the original fields.",
+  "metric": "Baseline \"pinned\" • Mutation \"conflict\"",
+  "id": "guardrails-21",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    {
+     "tag": "a",
+     "qty": 1
+    },
+    {
+     "tag": "a",
+     "qty": 2
+    }
+   ],
+   "expected": [
+    "pinned",
+    "conflict"
+   ],
+   "observed": [
+    "pinned",
+    "conflict"
+   ],
+   "passed": true,
+   "mutation": "Change quantity on a retry after reordering the original fields.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Changed input is rejected; an identical retry returns the original pinned run.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "R06 · OCR or speech changes the identifier",
+  "text": "Normalization must not silently select another valid subject. Use source-specific normalization and validation; present candidates when necessary.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case R06 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Remove the independent constraint separating two OCR candidates.",
+  "metric": "Baseline \"O1\" • Mutation \"clarify\"",
+  "id": "guardrails-22",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "01",
+     "A"
+    ],
+    [
+     "01",
+     ""
+    ]
+   ],
+   "expected": [
+    "O1",
+    "clarify"
+   ],
+   "observed": [
+    "O1",
+    "clarify"
+   ],
+   "passed": true,
+   "mutation": "Remove the independent constraint separating two OCR candidates.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Resolve confusable IDs only with supporting constraints; otherwise clarify the identity.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "R07 · A follow-up inherits the wrong context",
+  "text": "Conversation memory is scoped evidence, not authority. Bind references to current identity, tenant and case; expire incompatible memory.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case R07 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Change only the tenant while keeping the same user and job identifier.",
+  "metric": "Baseline \"cached\" • Mutation \"miss\"",
+  "id": "guardrails-23",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "A",
+     "user",
+     "job"
+    ],
+    [
+     "B",
+     "user",
+     "job"
+    ]
+   ],
+   "expected": [
+    "cached",
+    "miss"
+   ],
+   "observed": [
+    "cached",
+    "miss"
+   ],
+   "passed": true,
+   "mutation": "Change only the tenant while keeping the same user and job identifier.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Switching tenant invalidates old subject references and cached results.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "R08 · A popular route hides rare failures",
+  "text": "Aggregate accuracy cannot replace slice-level criteria. Evaluate critical slices, unsupported intents and abstention; optimize error cost.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case R08 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Increase ordinary successes but lose one of five critical cases.",
+  "metric": "Baseline [91, \"allow\"] • Mutation [99, \"block\"]",
+  "id": "guardrails-24",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     86,
+     5
+    ],
+    [
+     95,
+     4
+    ]
+   ],
+   "expected": [
+    [
+     91,
+     "allow"
+    ],
+    [
+     99,
+     "block"
+    ]
+   ],
+   "observed": [
+    [
+     91,
+     "allow"
+    ],
+    [
+     99,
+     "block"
+    ]
+   ],
+   "passed": true,
+   "mutation": "Increase ordinary successes but lose one of five critical cases.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "A critical-slice regression blocks promotion despite a better weighted average.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "E01 · Messages and Jobs execute twice",
+  "text": "Delivery IDs and business intent IDs are separate. Use business keys, durable runs, pinned profiles and attempt-specific leases. A serialization round trip simulates restart.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case E01 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Replay the same business key after serializing the ledger and changing profiles.",
+  "metric": "Baseline {\"a\": \"v1\"} • Mutation {\"a\": \"v1\"}",
+  "id": "guardrails-25",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     [
+      1,
+      "a",
+      "v1"
+     ]
+    ],
+    [
+     [
+      1,
+      "a",
+      "v1"
+     ],
+     [
+      2,
+      "a",
+      "v2"
+     ]
+    ]
+   ],
+   "expected": [
+    {
+     "a": "v1"
+    },
+    {
+     "a": "v1"
+    }
+   ],
+   "observed": [
+    {
+     "a": "v1"
+    },
+    {
+     "a": "v1"
+    }
+   ],
+   "passed": true,
+   "mutation": "Replay the same business key after serializing the ledger and changing profiles.",
+   "limit": "A serialization round trip simulates restart.",
+   "scope": "partial simulation",
+   "source_test": "Two deliveries around a restart leave one run with its original profile.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "E02 · An old worker returns late",
+  "text": "Only the current worker can finalize work. Use increasing fencing epochs and conditional updates, including at effect boundaries.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case E02 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Have the previous worker finish after a new lease is granted.",
+  "metric": "Baseline \"commit\" • Mutation \"reject\"",
+  "id": "guardrails-26",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     3,
+     4,
+     4
+    ],
+    [
+     3,
+     4,
+     3
+    ]
+   ],
+   "expected": [
+    "commit",
+    "reject"
+   ],
+   "observed": [
+    "commit",
+    "reject"
+   ],
+   "passed": true,
+   "mutation": "Have the previous worker finish after a new lease is granted.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "The expired epoch cannot complete after the replacement acquires the run.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "E03 · An external effect has an uncertain outcome",
+  "text": "Timeout is not proof that a write failed. Keep the effect uncertain and reconcile its marker/reference; an inconclusive search is insufficient. A simulated remote ledger models an ambiguous timeout.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case E03 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Hide a published receipt during reconciliation.",
+  "metric": "Baseline [1, \"done\"] • Mutation [1, \"unknown\"]",
+  "id": "guardrails-27",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    true,
+    false
+   ],
+   "expected": [
+    [
+     1,
+     "done"
+    ],
+    [
+     1,
+     "unknown"
+    ]
+   ],
+   "observed": [
+    [
+     1,
+     "done"
+    ],
+    [
+     1,
+     "unknown"
+    ]
+   ],
+   "passed": true,
+   "mutation": "Hide a published receipt during reconciliation.",
+   "limit": "A simulated remote ledger models an ambiguous timeout.",
+   "scope": "partial simulation",
+   "source_test": "After restart, the fake publisher records one effect; inconclusive lookup leaves it uncertain.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "E04 · A partial scan closes a finding",
+  "text": "Unknown is a first-class outcome. Require completed coverage and the appropriate source revision before resolution.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case E04 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Remove one required partition from a newer clean scan.",
+  "metric": "Baseline \"resolved\" • Mutation \"open\"",
+  "id": "guardrails-28",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     6,
+     [
+      1,
+      2
+     ],
+     []
+    ],
+    [
+     6,
+     [
+      1
+     ],
+     []
+    ]
+   ],
+   "expected": [
+    "resolved",
+    "open"
+   ],
+   "observed": [
+    "resolved",
+    "open"
+   ],
+   "passed": true,
+   "mutation": "Remove one required partition from a newer clean scan.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Older or incomplete passes keep a finding open; only a newer complete pass resolves it.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "E05 · Approval outlives its subject",
+  "text": "Approval is specific to the reviewed action and conditions. Bind approval to an exact digest and expiry; revalidate authority and use a conditional effect.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case E05 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Try a changed version, exact expiry and unauthorized signer independently.",
+  "metric": "Baseline [true] • Mutation [false, false, false]",
+  "id": "guardrails-29",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     [
+      [
+       "sign",
+       2
+      ],
+      9,
+      "a"
+     ]
+    ],
+    [
+     [
+      [
+       "sign",
+       3
+      ],
+      9,
+      "a"
+     ],
+     [
+      [
+       "sign",
+       2
+      ],
+      10,
+      "a"
+     ],
+     [
+      [
+       "sign",
+       2
+      ],
+      9,
+      "b"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     true
+    ],
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "observed": [
+    [
+     true
+    ],
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "passed": true,
+   "mutation": "Try a changed version, exact expiry and unauthorized signer independently.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Changed versions, expired approvals and revoked authority are rejected.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "E06 · Cancellation races with a tool call",
+  "text": "Cancelled intent and confirmed remote outcome are separate states. Prevent further work and track in-flight operations to a known outcome; costs may continue.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case E06 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Cancel after dispatch and withhold the acknowledgment.",
+  "metric": "Baseline [\"done\", \"settled\"] • Mutation [\"cancelled\", \"reconcile\"]",
+  "id": "guardrails-30",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "dispatch",
+     "ack"
+    ],
+    [
+     "dispatch",
+     "cancel",
+     "dispatch"
+    ]
+   ],
+   "expected": [
+    [
+     "done",
+     "settled"
+    ],
+    [
+     "cancelled",
+     "reconcile"
+    ]
+   ],
+   "observed": [
+    [
+     "done",
+     "settled"
+    ],
+    [
+     "cancelled",
+     "reconcile"
+    ]
+   ],
+   "passed": true,
+   "mutation": "Cancel after dispatch and withhold the acknowledgment.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Cancelled runs cannot finalize normally; uncertain in-flight effects are still reconciled.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "E07 · The agent repeats a failing tool forever",
+  "text": "Progress and cost must be bounded across retries and children. Fingerprint repeated failures, bound shared budgets, and diagnose poison tasks.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case E07 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Repeat a failed child call against a shared 10-token and four-call limit.",
+  "metric": "Baseline [2, 6] • Mutation [3, 9]",
+  "id": "guardrails-31",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3,
+     3,
+     3
+    ]
+   ],
+   "expected": [
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "observed": [
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "passed": true,
+   "mutation": "Repeat a failed child call against a shared 10-token and four-call limit.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Repeated failures stop before shared call/token/query budgets are exceeded.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "E08 · Fallback changes the data boundary",
+  "text": "Availability cannot expand the permitted boundary. Filter by region, capability and data policy before ranking cost or availability.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case E08 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Disable the permitted endpoint while a cheaper remote one stays available.",
+  "metric": "Baseline \"local\" • Mutation \"hold\"",
+  "id": "guardrails-32",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     [
+      "other",
+      1,
+      true
+     ],
+     [
+      "local",
+      4,
+      true
+     ]
+    ],
+    [
+     [
+      "other",
+      1,
+      true
+     ],
+     [
+      "local",
+      4,
+      false
+     ]
+    ]
+   ],
+   "expected": [
+    "local",
+    "hold"
+   ],
+   "observed": [
+    "local",
+    "hold"
+   ],
+   "passed": true,
+   "mutation": "Disable the permitted endpoint while a cheaper remote one stays available.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Disabling all eligible endpoints never selects an ineligible fallback.",
+   "priority": "P0"
+  }
+ },
+ {
+  "title": "L01 · Alert volume overwhelms the team",
+  "text": "Deduplication must reduce noise without hiding distinct impact. Correlate incidents, rate-limit publication by owner and retain individual evidence.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case L01 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Repeat a fault twelve times and include one more affected subject.",
+  "metric": "Baseline [1, [\"a\"], 1] • Mutation [1, [\"a\", \"b\"], 13]",
+  "id": "guardrails-33",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     [
+      "lag",
+      "a"
+     ]
+    ],
+    [
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "a"
+     ],
+     [
+      "lag",
+      "b"
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     1,
+     [
+      "a"
+     ],
+     1
+    ],
+    [
+     1,
+     [
+      "a",
+      "b"
+     ],
+     13
+    ]
+   ],
+   "observed": [
+    [
+     1,
+     [
+      "a"
+     ],
+     1
+    ],
+    [
+     1,
+     [
+      "a",
+      "b"
+     ],
+     13
+    ]
+   ],
+   "passed": true,
+   "mutation": "Repeat a fault twelve times and include one more affected subject.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "A burst yields a bounded incident summary with accurate affected subjects and drill-downs.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "L02 · Silence is mistaken for quality",
+  "text": "No alerts can mean blind spots. Track coverage, successful checks, freshness and confirmed misses.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case L02 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Keep findings empty while denying a required read.",
+  "metric": "Baseline \"healthy\" • Mutation \"blind\"",
+  "id": "guardrails-34",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "passed",
+     "passed"
+    ],
+    [
+     "passed",
+     "denied"
+    ]
+   ],
+   "expected": [
+    "healthy",
+    "blind"
+   ],
+   "observed": [
+    "healthy",
+    "blind"
+   ],
+   "passed": true,
+   "mutation": "Keep findings empty while denying a required read.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "A disabled check or denied read produces an operational health signal, not an all-clear.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "L03 · Evaluation leaks near-duplicate cases",
+  "text": "Held-out evaluation must test meaningful generalization. Split by time, subject, tenant or document family; maintain independent reference outcomes.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case L03 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Reuse a training template and a training subject in separate evaluation cases.",
+  "metric": "Baseline 0 • Mutation 2",
+  "id": "guardrails-35",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     [
+      "c",
+      "f3"
+     ]
+    ],
+    [
+     [
+      "c",
+      "f1"
+     ],
+     [
+      "a",
+      "f3"
+     ]
+    ]
+   ],
+   "expected": [
+    0,
+    2
+   ],
+   "observed": [
+    0,
+    2
+   ],
+   "passed": true,
+   "mutation": "Reuse a training template and a training subject in separate evaluation cases.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Detect shared subject/template families and reject contaminated evaluation reports.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "L04 · Agent and judge share a blind spot",
+  "text": "Agreement is not independent evidence. Use code invariants, independently checked facts and expert adjudication.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case L04 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Replace the source while leaving a favorable judge score unchanged.",
+  "metric": "Baseline true • Mutation false",
+  "id": "guardrails-36",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     "s1",
+     23,
+     0.99
+    ],
+    [
+     "s8",
+     23,
+     0.99
+    ]
+   ],
+   "expected": [
+    true,
+    false
+   ],
+   "observed": [
+    true,
+    false
+   ],
+   "passed": true,
+   "mutation": "Replace the source while leaving a favorable judge score unchanged.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "A fluent answer with a fabricated source fails despite a favorable model-judge score.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "L05 · Generated tests encode the bug",
+  "text": "A candidate must not define its own success criteria. Keep a reviewed external oracle and adversarial fixtures separate from generation.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case L05 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Lower the inclusive cutoff by one. Both candidates pass the easy example, only one passes the independent boundary label.",
+  "metric": "Baseline 0 • Mutation 1",
+  "id": "guardrails-37",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    3,
+    2
+   ],
+   "expected": [
+    0,
+    1
+   ],
+   "observed": [
+    0,
+    1
+   ],
+   "passed": true,
+   "mutation": "Lower the inclusive cutoff by one. Both candidates pass the easy example, only one passes the independent boundary label.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "A deliberately wrong candidate fails independently labeled cases even if its own tests pass.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "L06 · A release changes several things at once",
+  "text": "A profile name alone is not a reproducible release. Record resolved versions, compare paired cases and retain rollback artifacts. Presence is checked without authenticating any release artifacts.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case L06 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Drop two resolved versions from an otherwise complete release record.",
+  "metric": "Baseline [] • Mutation [\"schema\", \"tool\"]",
+  "id": "guardrails-38",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    {
+     "recipe": "r1",
+     "runtime": "v2",
+     "model": "m3",
+     "tool": "t4",
+     "schema": "s5",
+     "context": "c6"
+    },
+    {
+     "recipe": "r1",
+     "runtime": "v2",
+     "model": "m3",
+     "tool": "",
+     "schema": null,
+     "context": "c6"
+    }
+   ],
+   "expected": [
+    [],
+    [
+     "schema",
+     "tool"
+    ]
+   ],
+   "observed": [
+    [],
+    [
+     "schema",
+     "tool"
+    ]
+   ],
+   "passed": true,
+   "mutation": "Drop two resolved versions from an otherwise complete release record.",
+   "limit": "Presence is checked without authenticating any release artifacts.",
+   "scope": "partial simulation",
+   "source_test": "Reports identify exact recipe, runtime, model, tool, schema and context revisions.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "L07 · A small result hides an expensive query",
+  "text": "Small outputs and zero estimates do not imply low scan cost. Gate query shapes, partitions and budgets; treat missing estimates as unknown.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case L07 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Fix the output limit at one while varying partition scope and scan estimates.",
+  "metric": "Baseline [true] • Mutation [false, false, false, false]",
+  "id": "guardrails-39",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     [
+      true,
+      10,
+      1
+     ]
+    ],
+    [
+     [
+      false,
+      10,
+      1
+     ],
+     [
+      true,
+      900,
+      1
+     ],
+     [
+      true,
+      null,
+      1
+     ],
+     [
+      true,
+      0,
+      1
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     true
+    ],
+    [
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   "observed": [
+    [
+     true
+    ],
+    [
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   "passed": true,
+   "mutation": "Fix the output limit at one while varying partition scope and scan estimates.",
+   "limit": "",
+   "scope": "synthetic invariant",
+   "source_test": "Broad queries fail admission even with LIMIT or unavailable estimates.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "L08 · Background work starves investigations",
+  "text": "Bounded tasks can still create an unbounded backlog. Separate interactive and batch capacity; apply tenant fairness and queue-age limits. Discrete simulated ticks exclude real scheduling and network delays.",
+  "source": "/Users/taylor/projects/agent-operations-blueprint-2026-11-14/corner-cases.json",
+  "verify": "Run python3 guardrails.py --case L08 --verify in guardrails. Compare both synthetic outcomes in evidence.json.",
+  "mutation": "Burst batch arrivals and track maximum interactive wait, queued batch jobs and explicit rejections.",
+  "metric": "Baseline [0, 0, 0] • Mutation [0, 3, 8]",
+  "id": "guardrails-40",
+  "group": "Guardrails",
+  "hash": "02862d2bb3d493fd471775d4c4d7edd129774e3ad3592c2beae4572ceffad681",
+  "status": "Synthetic",
+  "folder": "guardrails",
+  "details": {
+   "inputs": [
+    [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      10,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   ],
+   "expected": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3,
+     8
+    ]
+   ],
+   "observed": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     3,
+     8
+    ]
+   ],
+   "passed": true,
+   "mutation": "Burst batch arrivals and track maximum interactive wait, queued batch jobs and explicit rejections.",
+   "limit": "Discrete simulated ticks exclude real scheduling and network delays.",
+   "scope": "partial simulation",
+   "source_test": "Under a burst, measure interactive deadlines and quotas; queue or reject excess work explicitly.",
+   "priority": "P1"
+  }
+ },
+ {
+  "title": "Distinguish contradictory claims from judgments about people",
+  "text": "The claim auditor separates evidence consistency from judgments about speaker intent. A contradiction report can stay attached to the records it compares.",
+  "source": "evidence/github0.json",
+  "verify": "Check the repository scope and the fields it excludes.",
+  "mutation": "Change a source date while holding the claim fixed. Verify that the output names the evidence gap without making personal inferences.",
+  "metric": "Unsupported personal inferences and missed conflicts.",
+  "url": "https://github.com/Amarel-Taylor-Scott/claim-consistency-auditor/blob/main/README.md",
+  "blob": "0826f1b25bd73d5d0cc6696a78c708aa38ca510e",
+  "id": "evidence-01",
+  "group": "Upstream",
+  "hash": "62fbf3312f81b86825615ec06407ad8c12c94711b3e5f44f2527990a94694b43",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Trace repeated claims to their common origin",
+  "text": "The auditor describes source lineage collapse and quote verification. A chain of reposts can look like agreement from independent sources.",
+  "source": "evidence/github0.json",
+  "verify": "Compare underlying source IDs, quoted offsets and claim text.",
+  "mutation": "Add ten mirrors of one source, then one genuinely independent record.",
+  "metric": "Evidence count after lineage grouping.",
+  "url": "https://github.com/Amarel-Taylor-Scott/claim-consistency-auditor/blob/main/README.md",
+  "blob": "0826f1b25bd73d5d0cc6696a78c708aa38ca510e",
+  "id": "evidence-02",
+  "group": "Upstream",
+  "hash": "62fbf3312f81b86825615ec06407ad8c12c94711b3e5f44f2527990a94694b43",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Keep competing judgments on the same example",
+  "text": "The evidence kit illustrates how one response can satisfy one review criterion and fail another. Aggregate pass rates cannot show the overlap.",
+  "source": "evidence/github1.json",
+  "verify": "Join both decisions using the original response ID.",
+  "mutation": "Drop a single judgment and confirm the incomplete row remains visible.",
+  "metric": "Paired rows, disagreements and missing judgments.",
+  "url": "https://github.com/Amarel-Taylor-Scott/evaluation-evidence-kit/blob/main/README.md",
+  "blob": "c2f9aa89f88b3a1fd709fe1dab8aa2312456e9db",
+  "id": "evidence-03",
+  "group": "Upstream",
+  "hash": "913445262095f848372be63e4fc495f7fcba03443bb89c1ef99fd6b7e0629b5e",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Preserve failed calls in benchmark denominators",
+  "text": "The evaluation kit emphasizes tracing each number to original evidence and keeping failures.",
+  "source": "evidence/github1.json",
+  "verify": "Recompute the report from per-request records.",
+  "mutation": "Change a successful run to a timeout and compare completed-only versus all-request figures.",
+  "metric": "Fraction of all requests completed successfully.",
+  "url": "https://github.com/Amarel-Taylor-Scott/evaluation-evidence-kit/blob/main/README.md",
+  "blob": "c2f9aa89f88b3a1fd709fe1dab8aa2312456e9db",
+  "id": "evidence-04",
+  "group": "Upstream",
+  "hash": "913445262095f848372be63e4fc495f7fcba03443bb89c1ef99fd6b7e0629b5e",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Collapse repeated alerts without erasing separate outages",
+  "text": "The public operations catalog lists “alert fingerprint dedupe” as a reusable pattern. This card supplies a proposed test for that pattern.",
+  "source": "evidence/github2.json",
+  "verify": "Locate the catalog entry and define one known-good control.",
+  "mutation": "Use the same alert for two tenants, then repeat it ten times for one tenant.",
+  "metric": "Distinct incidents and suppressed repeats",
+  "url": "https://github.com/Amarel-Taylor-Scott/common-capability-actions/blob/main/catalog/observability-sre-cost-patterns.json",
+  "blob": "b1c8f3c5d600584587130ebdad440e33e1616947",
+  "id": "evidence-05",
+  "group": "Upstream",
+  "hash": "2b672c44a7e22e0b85e8b3e3cad363e4a5825a257448f1989812cb5d9de80cdb",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Keep a record when traces are sampled",
+  "text": "The public operations catalog lists “trace sampling policy receipt” as a reusable pattern. This card supplies a proposed test for that pattern.",
+  "source": "evidence/github2.json",
+  "verify": "Locate the catalog entry and define one known-good control.",
+  "mutation": "Reduce sampling during a burst and verify the missing interval stays visible.",
+  "metric": "Recorded sampling coverage by interval",
+  "url": "https://github.com/Amarel-Taylor-Scott/common-capability-actions/blob/main/catalog/observability-sre-cost-patterns.json",
+  "blob": "b1c8f3c5d600584587130ebdad440e33e1616947",
+  "id": "evidence-06",
+  "group": "Upstream",
+  "hash": "2b672c44a7e22e0b85e8b3e3cad363e4a5825a257448f1989812cb5d9de80cdb",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Check queue age before scaling on count",
+  "text": "The public operations catalog lists “queue backlog scaling decision” as a reusable pattern. This card supplies a proposed test for that pattern.",
+  "source": "evidence/github2.json",
+  "verify": "Locate the catalog entry and define one known-good control.",
+  "mutation": "Hold queue depth fixed and shift the oldest job beyond its deadline.",
+  "metric": "Missed deadlines and worker cost",
+  "url": "https://github.com/Amarel-Taylor-Scott/common-capability-actions/blob/main/catalog/observability-sre-cost-patterns.json",
+  "blob": "b1c8f3c5d600584587130ebdad440e33e1616947",
+  "id": "evidence-07",
+  "group": "Upstream",
+  "hash": "2b672c44a7e22e0b85e8b3e3cad363e4a5825a257448f1989812cb5d9de80cdb",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Make a synthetic probe produce evidence",
+  "text": "The public operations catalog lists “synthetic probe receipt” as a reusable pattern. This card supplies a proposed test for that pattern.",
+  "source": "evidence/github2.json",
+  "verify": "Locate the catalog entry and define one known-good control.",
+  "mutation": "Keep an old success receipt after a scheduled probe fails to run.",
+  "metric": "Stale successes incorrectly accepted",
+  "url": "https://github.com/Amarel-Taylor-Scott/common-capability-actions/blob/main/catalog/observability-sre-cost-patterns.json",
+  "blob": "b1c8f3c5d600584587130ebdad440e33e1616947",
+  "id": "evidence-08",
+  "group": "Upstream",
+  "hash": "2b672c44a7e22e0b85e8b3e3cad363e4a5825a257448f1989812cb5d9de80cdb",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Isolate telemetry schema drift",
+  "text": "The public operations catalog lists “telemetry schema drift check” as a reusable pattern. This card supplies a proposed test for that pattern.",
+  "source": "evidence/github2.json",
+  "verify": "Locate the catalog entry and define one known-good control.",
+  "mutation": "Change milliseconds to seconds while retaining the field name.",
+  "metric": "Detected unit shifts and false outage alarms",
+  "url": "https://github.com/Amarel-Taylor-Scott/common-capability-actions/blob/main/catalog/observability-sre-cost-patterns.json",
+  "blob": "b1c8f3c5d600584587130ebdad440e33e1616947",
+  "id": "evidence-09",
+  "group": "Upstream",
+  "hash": "2b672c44a7e22e0b85e8b3e3cad363e4a5825a257448f1989812cb5d9de80cdb",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Dry-run a response before applying it",
+  "text": "The public operations catalog lists “runbook execution dry run” as a reusable pattern. This card supplies a proposed test for that pattern.",
+  "source": "evidence/github2.json",
+  "verify": "Locate the catalog entry and define one known-good control.",
+  "mutation": "Remove an input to one step and inspect the planned actions after the failure.",
+  "metric": "Subsequent actions wrongly authorized",
+  "url": "https://github.com/Amarel-Taylor-Scott/common-capability-actions/blob/main/catalog/observability-sre-cost-patterns.json",
+  "blob": "b1c8f3c5d600584587130ebdad440e33e1616947",
+  "id": "evidence-10",
+  "group": "Upstream",
+  "hash": "2b672c44a7e22e0b85e8b3e3cad363e4a5825a257448f1989812cb5d9de80cdb",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Separate local packet preparation from review",
+  "text": "The experimental ad-claims harness specifies normalization and redaction before retrieval, and requires supporting evidence for high-severity findings.",
+  "source": "evidence/github3.json",
+  "verify": "Inspect input and output verification sections.",
+  "mutation": "Use fictional placeholders and an uncited high-severity claim. Confirm the packet is held.",
+  "metric": "Unredacted fields leaving preparation and uncited findings accepted.",
+  "url": "https://github.com/Amarel-Taylor-Scott/open-harness-hub/blob/main/catalog/harnesses/ad-claims-substantiation-review.yaml",
+  "blob": "2bc54d63be26b5bcc2c7d0c4cf415e86f96ae805",
+  "id": "evidence-11",
+  "group": "Upstream",
+  "hash": "66a4d5a33d6a414251973cb1519e792a227b81886e54d506871822a21958c218",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Prevent a weighted score from compensating for missing evidence",
+  "text": "The review rubric gives grounding 30% and the other dimensions a combined 70%. At a hypothetical 70% acceptance threshold, three perfect dimensions can mask zero grounding.",
+  "source": "evidence/github4.json",
+  "verify": "Compute 0.25 + 0.20 + 0.25 with grounding set to zero.",
+  "mutation": "Compare an explicit minimum on evidence with a weighted score alone.",
+  "metric": "Uncited reviews admitted at a fixed score threshold.",
+  "url": "https://github.com/Amarel-Taylor-Scott/open-harness-hub/blob/main/catalog/rubrics/ad-claims-substantiation-quality-v1.yaml",
+  "blob": "7b8c5b499ea38554d8b4cfd0955e970910e0b258",
+  "id": "evidence-12",
+  "group": "Upstream",
+  "hash": "11e680fe19e5cba6a0bcb57c9982bb32715aa8ef8bae983dae8ce33c4b18494a",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Retain the difference between a missing fact and a failed claim",
+  "text": "The retrieval policy calls for a named evidence gap when a required component is absent.",
+  "source": "evidence/github5.json",
+  "verify": "Locate the missing-component and unverified-determination rules.",
+  "mutation": "Remove the reference that supports the stated date. Require a request for verification instead of an unconditional determination.",
+  "metric": "Missing evidence correctly identified by field.",
+  "url": "https://github.com/Amarel-Taylor-Scott/open-harness-hub/blob/main/catalog/rule-packs/rag/ad-claims-substantiation-retrieval-policy.yaml",
+  "blob": "23c6afda745be7458f85ed67ad5b8d3c78f3bcab",
+  "id": "evidence-13",
+  "group": "Upstream",
+  "hash": "9c58d13c1de69111d7514256d4c114b5d00e93ad70435669263b004db4ab834c",
+  "status": "Proposed",
+  "folder": "evidence"
+ },
+ {
+  "title": "Two passages can still have one source",
+  "text": "The review policy asks for two passages on some control findings. That establishes a passage count, with no guarantee of independent evidence.",
+  "source": "evidence/github5.json",
+  "verify": "Inspect the operational-control rule and the source IDs on retrieved passages.",
+  "mutation": "Return two passages from the same record and compare a distinct-source rule.",
+  "metric": "Distinct sources per finding.",
+  "url": "https://github.com/Amarel-Taylor-Scott/open-harness-hub/blob/main/catalog/rule-packs/rag/ad-claims-substantiation-retrieval-policy.yaml",
+  "blob": "23c6afda745be7458f85ed67ad5b8d3c78f3bcab",
+  "id": "evidence-14",
+  "group": "Upstream",
+  "hash": "9c58d13c1de69111d7514256d4c114b5d00e93ad70435669263b004db4ab834c",
+  "status": "Proposed",
+  "folder": "evidence"
+ }
+]

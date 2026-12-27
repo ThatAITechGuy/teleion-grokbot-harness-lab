@@ -1,0 +1,124 @@
+diff --git a/LAB.md b/LAB.md
+new file mode 100644
+index 0000000..7b0ed8e
+--- /dev/null
++++ b/LAB.md
+@@ -0,0 +1,17 @@
++# Evidence replay fork
++
++Local branch `lab/evidence-replay` starts at [9d3453458a4890801c0ac1e7968dc270d0a0cb16](https://github.com/Amarel-Taylor-Scott/idea-mutation-swarm-harness/tree/9d3453458a4890801c0ac1e7968dc270d0a0cb16). The experiment imports the original scoring modules in isolation. Upstream defaults and production behavior are unchanged.
++
++Run in this directory with Python 3.10 or newer.
++
++```sh
++python3 -I evidence_replay.py --width 4 --depth 2
++python3 -I evidence_replay.py --width 6 --depth 2
++python3 -B -m unittest -v test_replay
++```
++
++**Experiment 1.** Rotate all six hazard categories through the starting position. For each rotation try the full control set, each single omission and an empty set. The test requires all 17 controls. In the default configuration the upstream simulator deliberately samples the first four categories. It reports every sampled path as passing for 34 of the 102 single omissions. Raising width to six catches all omissions on this fixture. That is the cheapest fix here. If the comparison also needs identical path counts for every candidate, the new fixed panel includes each two-category ordering and each individual category. At depth two that costs 36 paths per candidate. No combination interaction is modeled beyond the union of required controls. No runtime incident is simulated.
++
++**Experiment 2.** The upstream deduplication function groups evidence using normalized source, metric, value and tokenized claim. The alternate identity function uses the exact case of paths and metrics, keeps word order, types, units and periods, and rejects missing inputs. It is an opt-in example for a narrow schema. Different representations of a single measurement can still split. Two independent sources with identical claims remain separate. The example does not test factual truth or source independence.
++
++The 14 labeled pairs are regression fixtures chosen to expose edge cases. They were used to design the alternate rule, so its 14 passes are an in-sample result. For an independent test, add a new labeled packet before changing the policy again. Keep both baseline and variant outputs.
+diff --git a/evidence_replay.py b/evidence_replay.py
+new file mode 100644
+index 0000000..a49056f
+--- /dev/null
++++ b/evidence_replay.py
+@@ -0,0 +1,70 @@
++"""Offline paired evaluation of the pinned swarm's scenario coverage and evidence merging."""
++from pathlib import Path
++import sys, types, json, itertools, collections, math, argparse
++from urllib.parse import urlsplit,urlunsplit
++HERE=Path(__file__).resolve().parent
++# Load only the local scoring dependencies, excluding the emitter and CLI.
++pkg=types.ModuleType('_local_lab');pkg.__path__=[str(HERE/'src/idea_swarm')];sys.modules['_local_lab']=pkg
++from _local_lab.scenario_engine import ScenarioSimulator
++from _local_lab.archive import IdeaNode
++from _local_lab.grid_runtime import NodeGridRuntime
++from _local_lab.canonical import deduplicate_evidence
++def ordered_panel(regs, depth, controls):
++    """Same paths for every candidate. Each regime can occur once per path."""
++    return {tuple(r['id'] for r in rs):not any(set(r['required_controls'])-controls for r in rs)
++            for d in range(1,depth+1) for rs in itertools.permutations(regs,d)}
++def identity(item):
++    # Narrow experimental schema. Missing fields are errors, never an empty source.
++    for k in ('source_uri','metric_key','measured_value','claim'):
++        if k not in item or item[k] is None or (isinstance(item[k],str) and not item[k].strip()): raise ValueError(k)
++    url=urlsplit(item['source_uri'].strip())
++    if url.scheme.lower()!='https' or not url.hostname or url.username or url.password:raise ValueError('source_uri')
++    value=item['measured_value']
++    if type(value) not in [str,int,float,bool] or (type(value)==float and not math.isfinite(value)):raise ValueError('measured_value')
++    return (urlunsplit(url._replace(netloc=url.netloc.lower())),item['metric_key'].strip(),json.dumps(value,allow_nan=False),' '.join(item['claim'].split()),item.get('period'),item.get('unit'))
++def pairs():
++    base=dict(source_uri='https://records.example/A',metric_key='orders',measured_value=0,claim='A paid B',period='2025',unit='orders')
++    tests=[
++      ('Reporter change',{'worker':'other'},'same'),('Extra whitespace',{'claim':' A  paid B '},'same'),
++      ('Host case',{'source_uri':'https://RECORDS.example/A'},'same'),('Path case',{'source_uri':'https://records.example/a'},'different'),
++      ('Zero and missing',{'measured_value':None},'reject'),('Zero and false',{'measured_value':False},'different'),
++      ('Same terms, reversed roles',{'claim':'B paid A'},'different'),('Year change',{'period':'2026'},'different'),
++      ('Unit change',{'unit':'thousands of orders'},'different'),('Repeated observation',{},'same'),
++      ('Actual value change',{'measured_value':2},'different'),('No source',{'source_uri':''},'reject'),
++      ('Different metric',{'metric_key':'payments'},'different'),('Case sensitive identifier',{'metric_key':'Orders'},'different')]
++    rows=[]
++    for label,delta,expected in tests:
++        other={**base,**delta}
++        before='same' if deduplicate_evidence([base,other],64,True)[1] else 'different'
++        try:after='same' if identity(base)==identity(other) else 'different'
++        except ValueError:after='reject'
++        rows.append(dict(case=label,change=delta,expected=expected,upstream=before,variant=after))
++    return rows
++def evaluate(depth=2,width=4):
++    spec=json.loads((HERE/'config/mutation_swarm_grid.json').read_text())
++    regs=spec['scenario_regimes'];allc={c for r in regs for c in r['required_controls']}
++    if not 1<=depth<=3 or not 2<=width<=len(regs):raise ValueError('depth 1..3, width 2..6')
++    panels=[]
++    for i in range(len(regs)):
++        order=regs[i:]+regs[:i]
++        engine=ScenarioSimulator(NodeGridRuntime({**spec,'scenario_regimes':order},{'scenario_branch_factor':width,'scenario_bfs_depth':depth}))
++        for omitted in [None,*sorted(allc),'ALL']:
++            controls=allc-{omitted} if omitted!='ALL' else set()
++            old=engine.run_bfs_scenarios(IdeaNode('demo','Coverage','',controls=sorted(controls)))
++            new=ordered_panel(order,depth,controls)
++            panels.append(dict(rotation=i,omitted=omitted,upstream_paths=len(old),variant_paths=len(new),
++                upstream_all_pass=all(x['passed'] for x in old),variant_all_pass=all(new.values()),
++                oracle=omitted is None))
++    rows=pairs()
++    sums=lambda field:sum(x[field]==x['expected'] for x in rows)
++    return dict(depth=depth,width=width,controls=len(allc),regimes=len(regs),panel=panels,pairs=rows,
++       upstream_correct=sums('upstream'),variant_correct=sums('variant'),
++       missed=sum(x['upstream_all_pass'] and not x['oracle'] for x in panels),
++       variant_missed=sum(x['variant_all_pass'] and not x['oracle'] for x in panels))
++if __name__=='__main__':
++    parser=argparse.ArgumentParser()
++    parser.add_argument('--depth',type=int,default=2);parser.add_argument('--width',type=int,default=4)
++    parser.add_argument('--output',type=Path)
++    args=parser.parse_args();result=evaluate(args.depth,args.width)
++    if args.output:args.output.write_text(json.dumps(result,indent=2))
++    print({k:v for k,v in result.items() if not isinstance(v,list)})
+diff --git a/test_replay.py b/test_replay.py
+new file mode 100644
+index 0000000..41c80a6
+--- /dev/null
++++ b/test_replay.py
+@@ -0,0 +1,19 @@
++import unittest
++from evidence_replay import evaluate,identity
++class Tests(unittest.TestCase):
++ def test_identity(self):
++  r=evaluate()
++  for x in r['pairs']:self.assertEqual(x['variant'],x['expected'],x['case'])
++  self.assertLess(r['upstream_correct'],len(r['pairs']))
++ def test_panel(self):
++  for depth,n in [(1,6),(2,36),(3,156)]:
++   r=evaluate(depth)
++   for x in r['panel']:
++    self.assertEqual(x['variant_all_pass'],x['oracle'])
++    self.assertEqual(x['variant_paths'],n)
++ def test_control(self):
++  self.assertEqual(evaluate(width=6)['missed'],0)
++  self.assertGreater(evaluate(width=4)['missed'],0)
++ def test_bounds(self):
++  for args in [(0,4),(2,1),(4,6)]:
++   with self.assertRaises(ValueError):evaluate(*args)

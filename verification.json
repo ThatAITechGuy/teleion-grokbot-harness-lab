@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-27T17:02:15.953968+00:00",
+  "tests": [
+    {
+      "folder": "components",
+      "command": "python3 -B kit_audit.py --verify",
+      "passed": true,
+      "output": "{'files': 34663, 'kits': 2039, 'sources': 1946, 'runtimes': 1, 'input_sets': 8, 'thresholds': [{'threshold': 0, 'total': 2039, 'distinct_sources': 1946, 'direct': 33}, {'threshold': 0.04, 'total': 1245, 'distinct_sources': 1157, 'direct': 33}, {'threshold': 0.34, 'total': 1244, 'distinct_sources': 1156, 'direct': 33}, {'threshold': 0.45, 'total': 133, 'distinct_sources': 127, 'direct': 33}, {'threshold': 0.46, 'total': 33, 'distinct_sources': 33, 'direct': 33}, {'threshold': 0.82, 'total': 33, 'distinct_sources': 33, 'direct': 33}, {'threshold': 0.83, 'total': 14, 'distinct_sources': 14, 'direct': 14}, {'threshold': 0.9, 'total': 14, 'distinct_sources': 14, 'direct': 14}, {'threshold': 0.91, 'total': 0, 'distinct_sources': 0, 'direct': 0}]}\n"
+    },
+    {
+      "folder": "civic",
+      "command": "python3 -B civic.py --verify",
+      "passed": true,
+      "output": "status 200000 46572 -153428\nelevator 12365 0 -12365\nsigns 27048 26666 -382\nscaffold 3715 2299 -1416\ndemolition 11760 1 -11759\nconstruction 4370 3864 -506\nrenovation 4000 1857 -2143\nseparation 108044 110745 2701\nspelling 197299 200000 2701\ndockets 4466 4159 -307\nrepeats 922 202 -720\nhearing 361 75 -286\nbothcodes 310 3972 3662\noutcome 4466 866 -3600\njob 197081 147527 -49554\nfreshness 197081 102900 -94181\ninprocess 2899 6 -2893\nwarehouse 1494 759 -735\nindustrial 2307 1494 -813\nborough 1494 467 -1027\njoin 311 161 -150\nrecentjoin 311 4 -307\ncancelled 5128 1038 -4090\nalterations 22907 188300 165393\nwood 264 1402 1138\nVerified 25 paired counts and source fingerprints\n"
+    },
+    {
+      "folder": "civic",
+      "command": "python3 -B -m unittest -q test_civic",
+      "passed": true,
+      "output": "----------------------------------------------------------------------\nRan 7 tests in 0.027s\n\nOK\n"
+    },
+    {
+      "folder": "creative",
+      "command": "python3 -B -m unittest -q test_harness",
+      "passed": true,
+      "output": "----------------------------------------------------------------------\nRan 6 tests in 0.063s\n\nOK\n"
+    },
+    {
+      "folder": "operations",
+      "command": "python3 -B -m unittest -q test_replay",
+      "passed": true,
+      "output": "----------------------------------------------------------------------\nRan 11 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "folder": "guardrails",
+      "command": "python3 -B guardrails.py --verify",
+      "passed": true,
+      "output": "Passed 40 synthetic pairs. 9 have additional scope limits.\n"
+    },
+    {
+      "folder": "guardrails",
+      "command": "python3 -B -m unittest -q test_guardrails",
+      "passed": true,
+      "output": "----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "folder": "experiments/swarm",
+      "command": "python3 -B -m unittest -q test_replay",
+      "passed": true,
+      "output": "----------------------------------------------------------------------\nRan 4 tests in 0.038s\n\nOK\n"
+    }
+  ],
+  "panel_configurations": 15
+}

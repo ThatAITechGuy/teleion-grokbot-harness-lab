@@ -1,0 +1,7 @@
+None probes 0 completed 0 max delay None
+1 probes 78 completed 12 max delay 0
+2 probes 42 completed 12 max delay 1
+3 probes 30 completed 12 max delay 2
+4 probes 24 completed 12 max delay 3
+5 probes 19 completed 10 max delay 4
+6 probes 18 completed 12 max delay 5

@@ -1,0 +1,17 @@
+[
+ [0,"red","scan","payer_empty"],
+ [1,"red","archive","payer_empty"],
+ [1,"blue","capture","reported_complete",true],
+ [2,"red","scan","payer_empty"],
+ [2,"red","-","unverified_notice"],
+ [3,"red","archive","payer_empty"],
+ [4,"red","-","capacity_confirmed"],
+ [4,"red","archive","interrupt"],
+ [5,"red","archive","reported_complete",true],
+ [5,"red","archive","reported_complete",true],
+ [6,"red","scan","rate_limit"],
+ [7,"red","scan","rate_limit"],
+ [7,"blue","scan","reported_complete",true],
+ [9,"red","scan","reported_complete",false],
+ [10,"red","scan","reported_complete",true]
+]
